@@ -75,49 +75,15 @@
             </div>
         </div>
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="projector_parish" :class="[option_field_class]" class="bg-white" v-model.number="projector_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel labelFor="projector_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="projector_location_type" :class="[option_field_class]" class="bg-white" v-model.number="projector_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel :labelFor="projector_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="projector_location" :class="[option_field_class]" class="bg-white" v-model.number="projector_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel labelFor="projector_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="projector_division" :class="[option_field_class]" class="bg-white" v-model.number="projector_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-
-                </select>
-                <TextLabel labelFor="projector_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="projector_branch" :class="[option_field_class]" class="bg-white" v-model.number="projector_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="projector_branch" fieldName="Branch" />
-            </div>
-        </div>
+        <LocationOptions
+            prefix="projector"
+            v-model:parish="projector_parish"
+            v-model:location-type="projector_location_type"
+            v-model:location="projector_location"
+            v-model:unit="projector_unit"
+            v-model:division="projector_division"
+            v-model:branch="projector_branch"
+        />
         
         <CommentField id="projector_comment" labelFor="projector_comment" fieldName="Comment: " v-model="projector_comment"/>
         
@@ -183,15 +149,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (projector_parish.value) {
-        parishChange(projector_parish.value)
-    }
-
-    if (projector_division.value) {
-        divisionChange(projector_division.value)
-    }
-
-
   } catch (err) {
     console.error("Failed to load something", err);
   }
@@ -200,7 +157,7 @@ onMounted(async () => {
 const fieldNames = [
   "brand", "model", "serial_number", "inventory_number",
   "delivery_date", "deployment_date", "bos_date", "supplier_name", "device_cost", "status",
-  "parish", "location_type", "location",
+  "parish", "location_type", "location", "unit",
   "division", "branch", "comment", "workbench"
 ];
 
@@ -231,68 +188,14 @@ const {
     projector_parish,
     projector_location_type,
     projector_location,
+    projector_unit,
     projector_division,
     projector_branch,
     projector_comment,
     projector_workbench,
 } = projectorRefs;
 
-async function parishChange(parishValue) {
-    if (projector_location.value == null || !projector_location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (projector_branch.value == null || !projector_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-
-watch (
-    projector_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", projector_parish.value, "type:", typeof projector_parish.value);
-        console.log("location value:", projector_location.value, "type:", typeof projector_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    projector_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", projector_division.value, "type:", typeof projector_division.value);
-        console.log("Branch value:", projector_branch.value, "type:", typeof projector_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetProjectorForm() {
   Object.keys(projectorRefs).forEach(key => {
@@ -326,6 +229,7 @@ async function addProjector() {
         parish_id: projector_parish.value,
         ltype_id: projector_location_type.value,
         location_id: projector_location.value,
+        unit_id: projector_unit.value,
         division_id: projector_division.value,
         branch_id: projector_branch.value,
         comment: projector_comment.value,

@@ -75,49 +75,15 @@
             </div>
         </div>
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="webcam_parish" :class="[option_field_class]" class="bg-white" v-model.number="webcam_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel labelFor="webcam_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="webcam_location_type" :class="[option_field_class]" class="bg-white" v-model.number="webcam_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel :labelFor="webcam_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="webcam_location" :class="[option_field_class]" class="bg-white" v-model.number="webcam_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel labelFor="webcam_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="webcam_division" :class="[option_field_class]" class="bg-white" v-model.number="webcam_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-
-                </select>
-                <TextLabel labelFor="webcam_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="webcam_branch" :class="[option_field_class]" class="bg-white" v-model.number="webcam_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="webcam_branch" fieldName="Branch" />
-            </div>
-        </div>
+        <LocationOptions
+            prefix="webcam"
+            v-model:parish="webcam_parish"
+            v-model:location-type="webcam_location_type"
+            v-model:location="webcam_location"
+            v-model:unit="webcam_unit"
+            v-model:division="webcam_division"
+            v-model:branch="webcam_branch"
+        />
         
         <CommentField id="webcam_comment" labelFor="webcam_comment" fieldName="Comment: " v-model="webcam_comment"/>
         
@@ -183,15 +149,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (webcam_parish.value) {
-        parishChange(webcam_parish.value)
-    }
-
-    if (webcam_division.value) {
-        divisionChange(webcam_division.value)
-    }
-
-
   } catch (err) {
     console.error("Failed to load something", err);
   }
@@ -200,7 +157,7 @@ onMounted(async () => {
 const fieldNames = [
   "brand", "model", "serial_number", "inventory_number",
   "delivery_date", "deployment_date", "bos_date", "supplier_name", "device_cost", "status",
-  "parish", "location_type", "location",
+  "parish", "location_type", "location", "unit",
   "division", "branch", "comment", "workbench"
 ];
 
@@ -231,68 +188,14 @@ const {
     webcam_parish,
     webcam_location_type,
     webcam_location,
+    webcam_unit,
     webcam_division,
     webcam_branch,
     webcam_comment,
     webcam_workbench,
 } = webcamRefs;
 
-async function parishChange(parishValue) {
-    if (webcam_location.value == null || !webcam_location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (webcam_branch.value == null || !webcam_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-
-watch (
-    webcam_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", webcam_parish.value, "type:", typeof webcam_parish.value);
-        console.log("location value:", webcam_location.value, "type:", typeof webcam_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    webcam_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", webcam_division.value, "type:", typeof webcam_division.value);
-        console.log("Branch value:", webcam_branch.value, "type:", typeof webcam_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetWebcamForm() {
   Object.keys(webcamRefs).forEach(key => {
@@ -326,6 +229,7 @@ async function addWebcam() {
         parish_id: webcam_parish.value,
         ltype_id: webcam_location_type.value,
         location_id: webcam_location.value,
+        unit_id: webcam_unit.value,
         division_id: webcam_division.value,
         branch_id: webcam_branch.value,
         comment: webcam_comment.value,

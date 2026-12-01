@@ -68,48 +68,15 @@
             </div>
         </div>
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="keyboard_parish" :class="[option_field_class]" class="bg-white" v-model.number="keyboard_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel labelFor="keyboard_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="keyboard_location_type" :class="[option_field_class]" class="bg-white" v-model.number="keyboard_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel labelFor="keyboard_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="keyboard_location" :class="[option_field_class]" class="bg-white" v-model.number="keyboard_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel labelFor="keyboard_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="keyboard_division" :class="[option_field_class]" class="bg-white" v-model.number="keyboard_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-                </select>
-                <TextLabel labelFor="keyboard_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="keyboard_branch" :class="[option_field_class]" class="bg-white" v-model.number="keyboard_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="keyboard_branch" fieldName="Branch" />
-            </div>
-        </div>
+        <LocationOptions
+            prefix="keyboard"
+            v-model:parish="keyboard_parish"
+            v-model:location-type="keyboard_location_type"
+            v-model:location="keyboard_location"
+            v-model:unit="keyboard_unit"
+            v-model:division="keyboard_division"
+            v-model:branch="keyboard_branch"
+        />
 
 
         <CommentField id="keyboard_comment" labelFor="keyboard_comment" fieldName="Comment: " v-model="keyboard_comment"/>
@@ -179,14 +146,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (keyboard_parish.value) {
-        parishChange(keyboard_parish.value)
-    }
-
-    if (keyboard_division.value) {
-        divisionChange(keyboard_division.value)
-    }
-
   } catch (err) {
     console.error(err);
   }
@@ -196,7 +155,7 @@ onMounted(async () => {
 const fieldNames = [
   "brand", "model", "serial_number", "inventory_number",
   "delivery_date", "deployment_date", "bos_date", "supplier_name", "device_cost", "status", "connection_type", "parish", "location_type",
-  "location", "division", "branch", "comment", "workbench"
+  "location", "unit", "division", "branch", "comment", "workbench"
 ];
 
 const keyboardRefs = {};
@@ -229,67 +188,14 @@ const {
     keyboard_parish,
     keyboard_location_type,
     keyboard_location,
+    keyboard_unit,
     keyboard_division,
     keyboard_branch,
     keyboard_comment,
     keyboard_workbench,
 } = keyboardRefs;
 
-async function parishChange(parishValue) {
-    if (keyboard_location.value == null || !keyboard_location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (keyboard_branch.value == null || !keyboard_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-watch (
-    keyboard_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", keyboard_parish.value, "type:", typeof keyboard_parish.value);
-        console.log("location value:", keyboard_location.value, "type:", typeof keyboard_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    keyboard_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", keyboard_division.value, "type:", typeof keyboard_division.value);
-        console.log("Branch value:", keyboard_branch.value, "type:", typeof keyboard_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetKeyboardForm() {
     Object.keys(keyboardRefs).forEach(key => {
@@ -324,6 +230,7 @@ async function addKeyboard() {
         parish_id: keyboard_parish.value,
         ltype_id: keyboard_location_type.value,
         location_id: keyboard_location.value,
+        unit_id: keyboard_unit.value,
         division_id: keyboard_division.value,
         branch_id: keyboard_branch.value,
         comment: keyboard_comment.value,

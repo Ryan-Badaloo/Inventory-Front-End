@@ -24,7 +24,7 @@
                             Status
                         </th>
                         <th scope="col" class="px-6 py-3 w-[8vw]">
-                            Delivery Date
+                            Workbench
                         </th>
                     </tr>
                 </thead>
@@ -59,7 +59,7 @@
                             {{ item.status_description }}
                         </td>
                         <td class="px-6 py-4 w-[8vw] break-words whitespace-normal">
-                            {{ item.delivery_date }}
+                            {{ item.workbench_id }}
                         </td>
                         
                     </tr>

@@ -543,5 +543,46 @@ export async function getLocationDivisions(location_id) {
     }
 }
 
+export async function getUnits() {
+    try {
+        const token = localStorage.getItem('token');
+        const response = await axios.get(`${useBaseURLComposable()}get-units/`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+        return response.data;
+    } catch (error) {
+        console.log("Full error:", error);
+        console.log("error.response:", error.response);
+        console.log("error.request:", error.request);
+        console.log("error.message:", error.message);
 
+        if (error.response) {
+            console.log("HTTP status:", error.response.status);
+            console.log("Response data:", error.response.data);
+            console.log("FastAPI detail:", error.response.data?.detail);
+        }
+
+        return [];
+    }
+}
+
+export async function getLocationUnits(location_id) {
+    try {
+        const token = localStorage.getItem('token');
+        const response = await axios.get(`${useBaseURLComposable()}get-location-units/`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            params: {
+                location_id,
+            },
+        });
+        return response.data;
+    } catch (error) {
+        console.error('Error retrieving location units:', error.response?.data || error.message);
+        throw error;
+    }
+}
 

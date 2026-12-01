@@ -332,7 +332,7 @@
 
         
         <!-- THIS DISPLAYS THE SEARCH RESULTS TABLE ///////////////////////////////////////////////////////////////////-->
-        <SectionTemplate v-if="items.length > 0" template-name="Devices">
+        <SectionTemplate v-if="items.length > 0" template-name="Search Devices">
             <div class="relative overflow-x-auto">
                  <table class="w-full table-fixed text-sm text-left rtl:text-right text-gray-500">
                     <thead class="text-xs text-gray-700 uppercase bg-gray-50">
@@ -387,13 +387,13 @@
                             <td class="px-6 py-4 w-[8vw] break-words whitespace-normal hover:bg-green-200 cursor-pointer" @click="openVerifyModal(item.serial_number)">
                                 {{ item.verification }}
                             </td>
-                            <td class="px-6 py-4 w-[8vw] break-words whitespace-normal hover:bg-red-200 cursor-pointer" @click="confirmDeleteItem(item.serial_number)">
+                            <td class="px-6 py-4 w-[8vw] break-words whitespace-normal hover:bg-red-200 cursor-pointer" @click="openConfirmDeleteModal(item)">
                                 {{ item.pending_delete }}
                             </td>
                             <td class="px-6 py-4 inline-block align-middle w-[8vw] break-words whitespace-normal">
                                 <!-- @click="openConfirmModal(item.Serial_Number, item.Brand, item.Model, item.Inventory_Number, item.System_Status)" -->
                                 <div class="grid grid-cols-2 gap-2 place-items-center">
-                                    <button @click="openDeviceDetails(item.serial_number, item.category)" class="material-icons !text-3xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
+                                    <button @click="openDeviceDetails(item.serial_number, item.category, item.workbench_id)" class="material-icons !text-3xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
                                     search
                                     </button>
 
@@ -509,6 +509,76 @@
         </div>
     </div>
 
+    <!-- THIS IS THE MODAL TO CONFIRM PERMANENT DEVICE DELETION -->
+    <div
+        v-show="showConfirmDeleteModal"
+        @click.self="closeConfirmDeleteModal"
+        class="fixed inset-0 z-60 bg-black/70 flex justify-center items-start"
+    >
+        <div class="p-2 w-3/10 z-50 mt-10 bg-gray-100 border-2 border-gray-600 rounded-md shadow-lg shadow-black">
+
+            <!-- ERROR ICON -->
+            <div class="flex justify-center">
+                <span class="material-icons !text-7xl text-red-500">
+                    error
+                </span>
+            </div>
+
+            <h1 class="text-2xl text-center font-bold p-2 text-black">
+                CONFIRM PERMANENT DELETE!
+            </h1>
+
+            <div class="p-2 flex justify-center">
+                <div class="flex flex-col">
+
+                    <div>
+                        <h1>
+                            <span class="font-bold text-xl">
+                                Serial Number: {{ confirmDeleteSerial }}
+                            </span>
+                        </h1>
+
+                        <h1>
+                            <span class="font-bold">Brand:</span>
+                            {{ confirmDeleteBrand }}
+                        </h1>
+
+                        <h1>
+                            <span class="font-bold">Category:</span>
+                            {{ confirmDeleteCategory }}
+                        </h1>
+
+                        <h1>
+                            <span class="font-bold">Model:</span>
+                            {{ confirmDeleteModel }}
+                        </h1>
+
+                        <h1>
+                            <span class="font-bold">Inventory Number:</span>
+                            {{ confirmDeleteInventory }}
+                        </h1>
+                    </div>
+
+                    <div class="flex gap-4 mt-4">
+
+                        <button
+                            type="button"
+                            @click="confirmDeleteItem(confirmDeleteSerial)"
+                            :disabled="deletingItem"
+                            class="flex-1 p-2 cursor-pointer bg-red-500 rounded-sm text-white font-bold hover:bg-red-700 disabled:opacity-50"
+                        >
+                            {{ deletingItem ? 'Deleting...' : 'Confirm' }}
+                        </button>
+
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
     <!-- THIS IS THE MODAL TO Verify DEVICE -->
     <div v-show="showVerifyModal" @close="closeVerifyModal" class="fixed inset-0 z-60 bg-black/70 flex justify-center items-start">
         <div ref="verifyRef" class="p-2 w-3/10 z-50 mt-10 bg-gray-100 border-2 border-gray-600 rounded-md shadow-lg shadow-black">
@@ -574,6 +644,18 @@ const deleteBrand = ref();
 const deleteCategory = ref();
 const deleteModel = ref();
 const deleteInventory = ref();
+
+// CONFIRM PERMANENT DELETE DEVICE REFS /////////////////////////////////
+
+const showConfirmDeleteModal = ref(false);
+
+const confirmDeleteSerial = ref(null);
+const confirmDeleteBrand = ref(null);
+const confirmDeleteCategory = ref(null);
+const confirmDeleteModel = ref(null);
+const confirmDeleteInventory = ref(null);
+
+const deletingItem = ref(false);
 
 // COMMENT  REFS ////////////////////////////////////////////////////
 const showCommentModal = ref(false);
@@ -667,7 +749,7 @@ function openUpdateSection(serial_number, category) {
 
 
 // THIS IS THE DETAILS SECTION /////////////////////////////////////////////////////////////////
-function openDeviceDetails(serial_number, category) {
+function openDeviceDetails(serial_number, category, workbench_id) {
     router.push({
         name: 'ViewItem',
         params: {
@@ -802,6 +884,20 @@ async function closeDeleteModal() {
     deleteInventory.value = null;
 }
 
+function closeConfirmDeleteModal() {
+
+    if (deletingItem.value) return;
+
+    showConfirmDeleteModal.value = false;
+
+    confirmDeleteSerial.value = null;
+    confirmDeleteBrand.value = null;
+    confirmDeleteCategory.value = null;
+    confirmDeleteModel.value = null;
+    confirmDeleteInventory.value = null;
+
+}
+
 async function openDeleteModal(serial_number, brand, category, model, inventory_number) {
     showDeleteModal.value = true;
 
@@ -813,32 +909,84 @@ async function openDeleteModal(serial_number, brand, category, model, inventory_
 
 }
 
+function openConfirmDeleteModal(item) {
+
+    confirmDeleteSerial.value = item.serial_number;
+    confirmDeleteBrand.value = item.brand;
+    confirmDeleteCategory.value = item.category;
+    confirmDeleteModel.value = item.model;
+    confirmDeleteInventory.value = item.inventory_number;
+
+    showConfirmDeleteModal.value = true;
+
+}
+
 async function confirmDeleteItem(serial_number) {
-    try {
-        console.log(serial_number)
-        const token = localStorage.getItem('token');
-        const response = await axios.delete(`${useBaseURLComposable()}delete-item/`, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            },
-            params: {
-                serial_number: serial_number,
-            }
-        });
-        
-        console.log(response.data.message)
-        alert(response.data.message)
 
-        if (response.data.message == "Device has been deleted") {
-            items.value = items.value.filter(item => item.serial_number !== serial_number)
-        }
-        
-
-        closeDeleteModal()
-    } catch (error) {
-        console.error('Error finding item:', error.response?.data || error.message);
-        alert("Failed to find item. Check console.");
+    if (!serial_number || deletingItem.value) {
+        return;
     }
+
+    deletingItem.value = true;
+
+    try {
+
+        console.log(serial_number);
+
+        const token = localStorage.getItem('token');
+
+        const response = await axios.delete(
+            `${useBaseURLComposable()}delete-item/`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                },
+                params: {
+                    serial_number: serial_number
+                }
+            }
+        );
+
+        console.log(response.data.message);
+        alert(response.data.message);
+
+        if (response.data.message === "Device has been deleted") {
+
+            items.value = items.value.filter(
+                item => item.serial_number !== serial_number
+            );
+
+            // Ensure pagination remains on a valid page
+            const totalPages = Math.max(
+                1,
+                Math.ceil(items.value.length / itemsPerPage)
+            );
+
+            if (currentPage.value > totalPages) {
+                currentPage.value = totalPages;
+            }
+
+            deletingItem.value = false;
+
+            closeConfirmDeleteModal();
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            'Error deleting item:',
+            error.response?.data || error.message
+        );
+
+        alert("Failed to delete item. Check console.");
+
+    } finally {
+
+        deletingItem.value = false;
+
+    }
+
 }
 
 async function requestDeleteItem() {
@@ -941,6 +1089,11 @@ onClickOutside(verifyRef, () => {
     closeVerifyModal()
   }
 })
+onClickOutside(deleteRef, () => {
+    if (showDeleteModal.value) {
+        closeDeleteModal();
+    }
+});
 
 onMounted(() => {
     get_items();

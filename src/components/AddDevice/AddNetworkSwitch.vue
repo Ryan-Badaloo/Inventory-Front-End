@@ -149,51 +149,15 @@
         </div>
 
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="network_switch_parish" :class="[option_field_class]" class="bg-white" v-model="network_switch_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel :labelFor="network_switch_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="network_switch_location_type" :class="[option_field_class]" class="bg-white" v-model="network_switch_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel :labelFor="network_switch_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="network_switch_location" :class="[option_field_class]" class="bg-white" v-model="network_switch_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel :labelFor="network_switch_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="network_switch_division" :class="[option_field_class]" class="bg-white" v-model="network_switch_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-                </select>
-                <TextLabel labelFor="network_switch_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="network_switch_branch" :class="[option_field_class]" class="bg-white" v-model.number="network_switch_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="network_switch_branch" fieldName="Branch" />
-            </div>
-
-            
-
-        </div>
+        <LocationOptions
+            prefix="network_switch"
+            v-model:parish="network_switch_parish"
+            v-model:location-type="network_switch_location_type"
+            v-model:location="network_switch_location"
+            v-model:unit="network_switch_unit"
+            v-model:division="network_switch_division"
+            v-model:branch="network_switch_branch"
+        />
 
 
 
@@ -261,15 +225,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (network_switch_parish.value) {
-        parishChange(network_switch_parish.value)
-    }
-
-    if (network_switch_division.value) {
-        divisionChange(network_switch_division.value)
-    }
-
-
   } catch (err) {
     console.error("Failed to load something", err);
   }
@@ -280,7 +235,7 @@ const fieldNames = [
   "delivery_date", "deployment_date", "bos_date", "supplier_name", "device_cost", "status",
   "warranty_start_date", "warranty_end_date", "returned_date",
   "mac_address", "number_ports", "device_size", "firmware_type", "firmware_version", "device_name", "manufactured_date",
-  "parish", "location_type", "location", 
+  "parish", "location_type", "location", "unit", 
   "division", "branch", "physical_location", "comment", "workbench"
 ];
 
@@ -322,68 +277,14 @@ const {
     network_switch_parish,
     network_switch_location_type,
     network_switch_location,
+    network_switch_unit,
     network_switch_division,
     network_switch_branch,
     network_switch_comment,
     network_switch_workbench,
 } = networkSwitchRefs;
 
-async function parishChange(parishValue) {
-    if (network_switch_location.value == null || !network_switch_location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (network_switch_branch.value == null || !network_switch_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-
-watch (
-    network_switch_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", network_switch_parish.value, "type:", typeof network_switch_parish.value);
-        console.log("location value:", network_switch_location.value, "type:", typeof network_switch_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    network_switch_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", network_switch_division.value, "type:", typeof network_switch_division.value);
-        console.log("Branch value:", network_switch_branch.value, "type:", typeof network_switch_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetUPSForm() {
   Object.keys(networkSwitchRefs).forEach(key => {
@@ -427,6 +328,7 @@ async function addNetworkSwitch() {
         parish_id: network_switch_parish.value,
         ltype_id: network_switch_location_type.value,
         location_id: network_switch_location.value,
+        unit_id: network_switch_unit.value,
         division_id: network_switch_division.value,
         branch_id: network_switch_branch.value,
         comment: network_switch_comment.value,

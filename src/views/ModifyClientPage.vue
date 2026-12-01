@@ -21,6 +21,7 @@ import SideBar from '@/components/SideBar.vue';
 import AddClient from '@/components/ModifyClient/AddClient.vue';
 import RemoveClient from '@/components/ModifyClient/RemoveClient.vue';
 import ViewClient from '@/components/ModifyClient/ViewClient.vue';
+import UpdateClient from '@/components/ModifyClient/UpdateClient.vue';
 
 import ModifyClient from '@/components/ModifyClient/ModifyClient.vue';
 
@@ -34,6 +35,8 @@ const getComponent = (device) => {
       return RemoveClient;
     case 'view_client':
       return ViewClient;
+    case 'update_client':
+      return UpdateClient;
     default:
       return null;
   }

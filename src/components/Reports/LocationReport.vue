@@ -68,6 +68,35 @@
                 </div>
             </div>
 
+            <!-- UNITS /////////////////////////////////////////////////////////////// -->
+            <div class="border border-gray-300 rounded-lg p-4 mb-6">
+                <h2 class="text-lg font-semibold text-black mb-3">Unit</h2>
+
+                <div class="grid grid-cols-3 gap-x-6 gap-y-2">
+                    <div
+                        v-for="unit in units"
+                        :key="unit.unit_id"
+                        class="flex items-center space-x-2"
+                    >
+                        <input
+                            type="checkbox"
+                            :id="`unit_${unit.unit_id}`"
+                            :value="unit.unit_id"
+                            v-model="selectedUnits"
+                            class="cursor-pointer w-4 h-4 accent-blue-600"
+                        />
+
+                        <label
+                            :for="`unit_${unit.unit_id}`"
+                            class="cursor-pointer text-gray-700 text-sm"
+                        >
+                            {{ unit.unit_name }}
+                            ({{ getUnitLocationName(unit.location_id) }})
+                        </label>
+                    </div>
+                </div>
+            </div>
+
             <!-- DIVISIONS /////////////////////////////////////////////////////////////// -->
             <div class="border border-gray-300 rounded-lg p-4 mb-6">
                 <h2 class="text-lg font-semibold text-black mb-3">Division</h2>
@@ -368,6 +397,7 @@
                                     <th class="px-6 py-3">Status</th>
                                     <th class="px-6 py-3">Parish</th>
                                     <th class="px-6 py-3">Location</th>
+                                    <th class="px-6 py-3">Unit</th>
                                     <th class="px-6 py-3">Location Type</th>
                                     <th class="px-6 py-3">Division</th>
                                     <th class="px-6 py-3">Branch</th>
@@ -403,6 +433,7 @@
                                     <td class="px-6 py-4">{{ item.status_description }}</td>
                                     <td class="px-6 py-4">{{ item.parish_name }}</td>
                                     <td class="px-6 py-4">{{ item.location_name }}</td>
+                                    <td class="px-6 py-4">{{ item.unit_name }}</td>
                                     <td class="px-6 py-4">{{ item.ltype_name }}</td>
                                     <td class="px-6 py-4">{{ item.division_name }}</td>
                                     <td class="px-6 py-4">{{ item.branch_name }}</td>
@@ -502,6 +533,7 @@ const exportColumns = [
     { key: "status_description", label: "Status" },
     { key: "parish_name", label: "Parish" },
     { key: "location_name", label: "Location" },
+    { key: "unit_name", label: "Unit" },
     { key: "ltype_name", label: "Location Type" },
     { key: "division_name", label: "Division" },
     { key: "branch_name", label: "Branch" },
@@ -520,6 +552,7 @@ const exportColumns = [
 const filteredResultsSection = ref(null);
 
 const locations = ref([]);
+const units = ref([]);
 const parishes = ref([])
 const divisions = ref([])
 const branches = ref([])
@@ -538,6 +571,7 @@ const returnedMonthRange = ref(null);
 const returnedQuarter = ref(null);
 
 const selectedLocations = ref([]);
+const selectedUnits = ref([]);
 const selectedParishes = ref([]);
 const selectedDivisions = ref([]);
 const selectedBranches = ref([]);
@@ -585,6 +619,7 @@ onMounted(() => {
   getParishes();
   getDivisions();
   getBranches();
+  getUnits();
 });
 
 async function getLocations() {
@@ -647,6 +682,33 @@ async function getDivisions() {
   }
 }
 
+async function getUnits() {
+    try {
+        const token = localStorage.getItem('token');
+
+        const response = await axios.get(
+            `${useBaseURLComposable()}get-units/`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        units.value = response.data;
+
+    } catch (error) {
+        console.error(
+            "Error retrieving units:",
+            error.response?.data || error.message
+        );
+
+        console.error("Detail:", error.response?.data?.detail);
+
+        alert('Failed to load units. Check console.');
+    }
+}
+
 async function getBranches() {
   try {
     const token = localStorage.getItem('token');
@@ -687,6 +749,15 @@ async function getStatuses() {
   }
 }
 
+function getUnitLocationName(location_id) {
+
+    const location = locations.value.find(
+        item => Number(item.location_id) === Number(location_id)
+    );
+
+    return location?.location_name || "";
+}
+
 // HANDLE FILTER SUBMISSION ////////////////////////////////////////////////////////
 async function applyFilters() {
     try {
@@ -707,6 +778,11 @@ async function applyFilters() {
         // Location filters
         selectedLocations.value.forEach(location => {
             params.append("locations", location);
+        });
+
+        // Unit filters
+        selectedUnits.value.forEach(unit => {
+            params.append("units", unit);
         });
 
         // Division filters

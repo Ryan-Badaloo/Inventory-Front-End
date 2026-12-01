@@ -209,48 +209,15 @@
         </div>
 
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="desktop_parish" :class="[option_field_class]" class="bg-white" v-model.number="desktop_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel labelFor="desktop_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="desktop_location_type" :class="[option_field_class]" class="bg-white" v-model.number="desktop_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel labelFor="desktop_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="desktop_location" :class="[option_field_class]" class="bg-white" v-model.number="desktop_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel labelFor="desktop_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="desktop_division" :class="[option_field_class]" class="bg-white" v-model.number="desktop_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-                </select>
-                <TextLabel labelFor="desktop_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="desktop_branch" :class="[option_field_class]" class="bg-white" v-model.number="desktop_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="desktop_branch" fieldName="Branch" />
-            </div>
-        </div>
+        <LocationOptions
+            prefix="desktop"
+            v-model:parish="desktop_parish"
+            v-model:location-type="desktop_location_type"
+            v-model:location="desktop_location"
+            v-model:unit="desktop_unit"
+            v-model:division="desktop_division"
+            v-model:branch="desktop_branch"
+        />
 
         <CommentField id="desktop_comment" labelFor="desktop_comment" fieldName="Comment: " v-model="desktop_comment"/>
         
@@ -338,15 +305,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (desktop_parish.value) {
-        parishChange(desktop_parish.value)
-    }
-
-    if (desktop_division.value) {
-        divisionChange(desktop_division.value)
-    }
-
-
   } catch (err) {
     console.error("Failed to load something", err);
   }
@@ -360,7 +318,7 @@ const fieldNames = [
   "operating_system", "cpu_type", "processor_speed",
   "processor_type", "computer_name", "microsoft_office_version",
   "antivirus", "form_factor", "parish", "location_type",
-  "location", "division", "branch", "comment", "workbench"
+  "location", "unit", "division", "branch", "comment", "workbench"
 ];
 
 const desktopRefs = {};
@@ -407,69 +365,14 @@ const {
   desktop_parish,
   desktop_location_type,
   desktop_location,
+  desktop_unit,
   desktop_division,
   desktop_branch,
   desktop_comment,
   desktop_workbench,
 } = desktopRefs;
 
-async function parishChange(parishValue) {
-    if (desktop_location.value == null || !desktop_location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (desktop_branch.value == null || !desktop_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-
-
-watch (
-    desktop_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", desktop_parish.value, "type:", typeof desktop_parish.value);
-        console.log("location value:", desktop_location.value, "type:", typeof desktop_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    desktop_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", desktop_division.value, "type:", typeof desktop_division.value);
-        console.log("Branch value:", desktop_branch.value, "type:", typeof desktop_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetDesktopForm() {
     Object.keys(desktopRefs).forEach(key => {
@@ -518,6 +421,7 @@ async function addDesktop() {
         parish_id: desktop_parish.value,
         ltype_id: desktop_location_type.value,
         location_id: desktop_location.value,
+        unit_id: desktop_unit.value,
         division_id: desktop_division.value,
         branch_id: desktop_branch.value,
         comment: desktop_comment.value,

@@ -33,6 +33,10 @@ import MemoryCapacity from '@/components/Settings/MemoryCapacity.vue';
 import HardDiskCapacity from '@/components/Settings/HardDiskCapacity.vue';
 import MicrosoftOfficeVersion from '@/components/Settings/MicrosoftOfficeVersion.vue';
 import ProcessorType from '@/components/Settings/ProcessorType.vue';
+import Location from '@/components/Settings/Location.vue';
+import Division from '@/components/Settings/Division.vue';
+import Unit from '@/components/Settings/Unit.vue';
+import Branch from '@/components/Settings/Branch.vue';
 
 import Settings from '@/components/Settings/Settings.vue';
 
@@ -72,6 +76,14 @@ const getComponent = (device) => {
             return MicrosoftOfficeVersion;
         case 'processor_type':
             return ProcessorType;
+        case 'location':
+            return Location;
+        case 'division':
+            return Division;
+        case 'unit':
+            return Unit;
+        case 'branch':
+            return Branch;
         default:
             return null;
     }

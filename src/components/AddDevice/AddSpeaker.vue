@@ -99,48 +99,15 @@
             <TextField id="speaker_number_speakers" labelFor="speaker_number_speakers" fieldName="Number Of Speakers: " v-model="speaker_number_speakers" :required="true"/>
         </div>
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="speaker_parish" :class="[option_field_class]" class="bg-white" v-model.number="speaker_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel labelFor="speaker_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="speaker_location_type" :class="[option_field_class]" class="bg-white" v-model.number="speaker_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel labelFor="speaker_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="speaker_location" :class="[option_field_class]" class="bg-white" v-model.number="speaker_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel labelFor="speaker_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="speaker_division" :class="[option_field_class]" class="bg-white" v-model.number="speaker_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-                </select>
-                <TextLabel labelFor="speaker_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="speaker_branch" :class="[option_field_class]" class="bg-white" v-model.number="speaker_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="speaker_branch" fieldName="Branch" />
-            </div>
-        </div>
+        <LocationOptions
+            prefix="speaker"
+            v-model:parish="speaker_parish"
+            v-model:location-type="speaker_location_type"
+            v-model:location="speaker_location"
+            v-model:unit="speaker_unit"
+            v-model:division="speaker_division"
+            v-model:branch="speaker_branch"
+        />
 
         <CommentField id="speaker_comment" labelFor="speaker_comment" fieldName="Comment: " v-model="speaker_comment"/>
         
@@ -209,15 +176,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (speaker_parish.value) {
-        parishChange(speaker_parish.value)
-    }
-
-    if (speaker_division.value) {
-        divisionChange(speaker_division.value)
-    }
-
-
   } catch (err) {
     console.error("Failed to load something", err);
   }
@@ -227,7 +185,7 @@ const fieldNames = [
   "brand", "model", "serial_number", "inventory_number",
   "delivery_date", "deployment_date", "bos_date", "supplier_name", "device_cost", "status",
   "returned_date", "number_speakers", "type",
-  "parish", "location_type", "location",
+  "parish", "location_type", "location", "unit",
   "division", "branch", "comment", "workbench"
 ];
 
@@ -261,68 +219,14 @@ const {
     speaker_parish,
     speaker_location_type,
     speaker_location,
+    speaker_unit,
     speaker_division,
     speaker_branch,
     speaker_comment,
     speaker_workbench,
 } = speakerRefs;
 
-async function parishChange(parishValue) {
-    if (speaker_location.value == null || !speaker_location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (speaker_branch.value == null || !speaker_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-
-watch (
-    speaker_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", speaker_parish.value, "type:", typeof speaker_parish.value);
-        console.log("location value:", speaker_location.value, "type:", typeof speaker_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    speaker_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", speaker_division.value, "type:", typeof speaker_division.value);
-        console.log("Branch value:", speaker_branch.value, "type:", typeof speaker_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetSpeakerForm() {
   Object.keys(speakerRefs).forEach(key => {
@@ -359,6 +263,7 @@ async function addSpeaker() {
         parish_id: speaker_parish.value,
         ltype_id: speaker_location_type.value,
         location_id: speaker_location.value,
+        unit_id: speaker_unit.value,
         division_id: speaker_division.value,
         branch_id: speaker_branch.value,
         comment: speaker_comment.value,

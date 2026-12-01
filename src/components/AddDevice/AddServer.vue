@@ -216,48 +216,15 @@
         </div>
 
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="server_parish" :class="[option_field_class]" class="bg-white" v-model.number="server_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel labelFor="server_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="server_location_type" :class="[option_field_class]" class="bg-white" v-model.number="server_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel labelFor="server_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="server_location" :class="[option_field_class]" class="bg-white" v-model.number="server_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel labelFor="server_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="server_division" :class="[option_field_class]" class="bg-white" v-model.number="server_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-                </select>
-                <TextLabel labelFor="server_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="server_branch" :class="[option_field_class]" class="bg-white" v-model.number="server_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="server_branch" fieldName="Branch" />
-            </div>
-        </div>
+        <LocationOptions
+            prefix="server"
+            v-model:parish="server_parish"
+            v-model:location-type="server_location_type"
+            v-model:location="server_location"
+            v-model:unit="server_unit"
+            v-model:division="server_division"
+            v-model:branch="server_branch"
+        />
 
         <CommentField id="server_comment" labelFor="server_comment" fieldName="Comment: " v-model="server_comment"/>
         
@@ -346,15 +313,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (server_parish.value) {
-        parishChange(server_parish.value)
-    }
-
-    if (server_division.value) {
-        divisionChange(server_division.value)
-    }
-
-
   } catch (err) {
     console.error("Failed to load something", err);
   }
@@ -368,7 +326,7 @@ const fieldNames = [
   "operating_system", "cpu_type", "processor_speed",
   "processor_type", "computer_name", "microsoft_office_version",
   "antivirus", "form_factor", "raid_type", "number_hard_drive", "number_power_supply", "parish", "location_type",
-  "location", "division", "branch", "comment", "workbench"
+  "location", "unit", "division", "branch", "comment", "workbench"
 ];
 
 const serverRefs = {};
@@ -418,6 +376,7 @@ const {
     server_parish,
     server_location_type,
     server_location,
+    server_unit,
     server_division,
     server_branch,
     server_comment,
@@ -425,61 +384,7 @@ const {
 
 } = serverRefs;
 
-async function parishChange(parishValue) {
-    if (server_location.value == null || !server_location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (server_branch.value == null || !server_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-watch (
-    server_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", server_parish.value, "type:", typeof server_parish.value);
-        console.log("location value:", server_location.value, "type:", typeof server_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    server_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", server_division.value, "type:", typeof server_division.value);
-        console.log("Branch value:", server_branch.value, "type:", typeof server_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetServerForm() {
     Object.keys(serverRefs).forEach(key => {
@@ -531,6 +436,7 @@ async function addServer() {
         parish_id: server_parish.value,
         ltype_id: server_location_type.value,
         location_id: server_location.value,
+        unit_id: server_unit.value,
         division_id: server_division.value,
         branch_id: server_branch.value,
         comment: server_comment.value,

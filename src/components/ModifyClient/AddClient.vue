@@ -113,7 +113,7 @@ onMounted(async () => {
 
 const fieldNames = [
     "first_name", "last_name", "username", "phone_number", "position",
-    "parish", "location_type", "location", "division", "branch"
+    "parish", "location_type", "location", "unit", "division", "branch"
 ];
 
 const clientRefs = {};

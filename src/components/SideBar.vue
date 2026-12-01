@@ -48,7 +48,7 @@ const open = ref(false);
                             </div>
                         </RouterLink>
 
-                        <RouterLink to="/assign-workbench-page" class="">
+                        <!-- <RouterLink to="/assign-workbench-page" class="">
                             <div class="p-1 rounded hover:shadow-sm group">
                                 <h2 class="transition duration-100 ease-in-out group-hover:translate-x-2 text-xl font-semibold italic">Assign Workbench</h2>
                             </div>
@@ -58,7 +58,7 @@ const open = ref(false);
                             <div class="p-1 rounded hover:shadow-sm group">
                                 <h2 class="transition duration-100 ease-in-out group-hover:translate-x-2 text-xl font-semibold italic">Unassign Workbench</h2>
                             </div>
-                        </RouterLink>
+                        </RouterLink> -->
 
                         <RouterLink to="/modify-clients" class="">
                             <div class="p-1 rounded hover:shadow-sm group">
@@ -66,11 +66,11 @@ const open = ref(false);
                             </div>
                         </RouterLink>
 
-                        <RouterLink to="/modify-workbenches" class="">
+                        <!-- <RouterLink to="/modify-workbenches" class="">
                             <div class="p-1 rounded hover:shadow-sm group">
                                 <h2 class="transition duration-100 ease-in-out group-hover:translate-x-2 text-xl font-semibold italic">Modify Workbenches</h2>
                             </div>
-                        </RouterLink>
+                        </RouterLink> -->
 
                         <!-- <RouterLink to="/settings" class="">
                             <div class="p-1 rounded hover:shadow-sm group">

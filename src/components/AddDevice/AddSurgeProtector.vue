@@ -79,48 +79,15 @@
             <TextField id="surge_protector_number_outlets" labelFor="surge_protector_number_outlets" fieldName="Number Of Outlets: " v-model="surge_protector_number_outlets" :required="true"/>
         </div>
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="surge_protector_parish" :class="[option_field_class]" class="bg-white" v-model.number="surge_protector_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel labelFor="surge_protector_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="surge_protector_location_type" :class="[option_field_class]" class="bg-white" v-model.number="surge_protector_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel labelFor="surge_protector_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="surge_protector_location" :class="[option_field_class]" class="bg-white" v-model.number="surge_protector_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel labelFor="surge_protector_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="surge_protector_division" :class="[option_field_class]" class="bg-white" v-model.number="surge_protector_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-                </select>
-                <TextLabel labelFor="surge_protector_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="surge_protector_branch" :class="[option_field_class]" class="bg-white" v-model.number="surge_protector_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="surge_protector_branch" fieldName="Branch" />
-            </div>
-        </div>
+        <LocationOptions
+            prefix="surge_protector"
+            v-model:parish="surge_protector_parish"
+            v-model:location-type="surge_protector_location_type"
+            v-model:location="surge_protector_location"
+            v-model:unit="surge_protector_unit"
+            v-model:division="surge_protector_division"
+            v-model:branch="surge_protector_branch"
+        />
 
         <CommentField id="surge_protector_comment" labelFor="surge_protector_comment" fieldName="Comment: " v-model="surge_protector_comment"/>
         
@@ -186,15 +153,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (surge_protector_parish.value) {
-        parishChange(surge_protector_parish.value)
-    }
-
-    if (surge_protector_division.value) {
-        divisionChange(surge_protector_division.value)
-    }
-
-
   } catch (err) {
     console.error("Failed to load something", err);
   }
@@ -204,7 +162,7 @@ const fieldNames = [
   "brand", "model", "serial_number", "inventory_number",
   "delivery_date", "deployment_date", "bos_date", "supplier_name", "device_cost", "status",
   "number_outlets",
-  "parish", "location_type", "location",
+  "parish", "location_type", "location", "unit",
   "division", "branch", "comment", "workbench"
 ];
 
@@ -237,68 +195,13 @@ const {
     surge_protector_parish,
     surge_protector_location_type,
     surge_protector_location,
+    surge_protector_unit,
     surge_protector_division,
     surge_protector_branch,
     surge_protector_comment,
     surge_protector_workbench,
 } = surgeProtectorRefs;
 
-async function parishChange(parishValue) {
-    if (surge_protector_location.value == null || !surge_protector_location.value) {
-
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (surge_protector_branch.value == null || !surge_protector_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-
-watch (
-    surge_protector_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", surge_protector_parish.value, "type:", typeof surge_protector_parish.value);
-        console.log("location value:", surge_protector_location.value, "type:", typeof surge_protector_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    surge_protector_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", surge_protector_division.value, "type:", typeof surge_protector_division.value);
-        console.log("Branch value:", surge_protector_branch.value, "type:", typeof surge_protector_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetSurgeProtectorForm() {
   Object.keys(surgeProtectorRefs).forEach(key => {
@@ -334,6 +237,7 @@ async function addSurge() {
         parish_id: surge_protector_parish.value,
         ltype_id: surge_protector_location_type.value,
         location_id: surge_protector_location.value,
+        unit_id: surge_protector_unit.value,
         division_id: surge_protector_division.value,
         branch_id: surge_protector_branch.value,
         comment: surge_protector_comment.value,

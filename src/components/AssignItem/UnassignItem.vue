@@ -278,7 +278,7 @@
             </div>
         </div>
 
-<!-- THIS DISPLAYS THE SEARCH RESULTS TABLE ///////////////////////////////////////////////////////////////////-->
+        <!-- THIS DISPLAYS THE SEARCH RESULTS TABLE ///////////////////////////////////////////////////////////////////-->
         <SectionTemplate v-if="items.length > 0" template-name="Unassign Devices">
             <div class="relative overflow-x-auto">
                 <table class="w-full text-sm text-left rtl:text-right text-gray-500">
@@ -305,6 +305,9 @@
                             <th scope="col" class="px-6 py-3">
                                 Client Name
                             </th>
+                            <th scope="col" class="px-6 py-3">
+                                Workbench
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -330,8 +333,11 @@
                             <td class="px-6 py-4">
                                 {{ item.client_name }}
                             </td>
+                            <td class="px-6 py-4">
+                                {{ item.workbench_id }}
+                            </td>
                             <td class="px-6 py-4 inline-block align-middle">
-                                    <button @click="openUnassignModal(item.serial_number, item.brand, item.category, item.model, item.client_id, item.client_name)" class="material-icons !text-4xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
+                                    <button @click="openUnassignModal(item.serial_number, item.workbench_id)" class="material-icons !text-4xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
                                     person_remove
                                     </button>
                             </td>
@@ -359,7 +365,7 @@
 
         <!-- THIS IS THE MODAL TO DELETE DEVICE -->
         <div v-show="showUnassignModal" @close="closeUnassignModal" class="fixed inset-0 z-60 bg-black/70 flex justify-center items-start">
-            <div ref="unassignRef" class="p-2 w-3/10 z-50 mt-10 bg-gray-100 border-2 border-gray-600 rounded-md shadow-lg shadow-black">
+            <div ref="unassignRef" class="p-2 w-5/10 z-50 mt-10 bg-gray-100 border-2 border-gray-600 rounded-md shadow-lg shadow-black">
                 <!-- This is the error sign -->
                 <div class="flex justify-center">
                     <span class="material-icons !text-7xl text-red-500"> 
@@ -372,17 +378,47 @@
                 </h1>
 
                 <div class="p-2 flex justify-center">
-                    <div class="flex flex-col">
+                    <div class="flex flex-col w-full">
                         <div class="">
-                            <h1><span class="font-bold text-xl">Serial Number: {{ unassignSerial }}</span></h1>
-                            <h1><span class="font-bold">Brand</span>: {{ unassignBrand }}</h1>
-                            <h1><span class="font-bold">Category:</span> {{ unassignCategory }}</h1>
-                            <h1><span class="font-bold">Model:</span> {{ unassignModel }}</h1>
-                            <h1><span class="font-bold">Client ID:</span> {{ unassignClientID }}</h1>
-                            <h1><span class="font-bold">Client Name:</span> {{ unassignClientName }}</h1>
+                            <h1 class="text-center"><span class="font-bold text-xl">Serial Number: {{ unassignSerial }}</span></h1>
                         </div>
 
-                        <button @click="confirmUnassignItem" class="mt-4 p-2 cursor-pointer bg-red-500 rounded-sm text-white font-bold hover:bg-blue-700">Confirm</button>
+                        <div v-if="workbench_devices.length > 0" class="max-h-60 overflow-y-auto">
+                            <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+                                <thead class="sticky top-0 z-10 text-xs text-gray-700 uppercase bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">
+                                            Brand
+                                        </th>
+                                        <th scope="col" class="px-6 py-3">
+                                            Category
+                                        </th>
+                                        <th scope="col" class="px-6 py-3">
+                                            Workbench
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="device in workbench_devices" :key="device.devices_id" @click="openDeviceDetails(device.serial_number, device.category)" class="hover:bg-blue-100 bg-white border-b border-gray-200 hover:bg-gray-200">
+                                        <td scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
+                                            {{ device.serial_number }}
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            {{ device.category }}
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            {{ device.workbench_id }}
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <button @click="confirmUnassignItem" class="mt-4 p-2 cursor-pointer bg-red-500 rounded-sm text-white font-bold hover:bg-blue-700">Unassign Item</button>
+                            <button v-if="workbench_devices.length > 0" @click="confirmUnassignWorkbench(unassignWorkbenchID)" class="mt-4 p-2 cursor-pointer bg-red-500 rounded-sm text-white font-bold hover:bg-blue-700">Unassign Workbench</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -425,11 +461,9 @@ const cart = ref([]); //Store the items in the cart
 
 const showUnassignModal = ref(false);
 const unassignSerial = ref();
-const unassignBrand = ref();
-const unassignCategory = ref();
-const unassignModel = ref();
-const unassignClientID = ref();
-const unassignClientName = ref();
+const unassignWorkbenchID = ref();
+
+const workbench_devices = ref([])
 
 const device_type_search = ref();
 const serial_number_search = ref();
@@ -478,30 +512,55 @@ function closeUnassignModal() {
     showUnassignModal.value = false;
 
     unassignSerial.value = null;
-    unassignBrand.value = null;
-    unassignCategory.value = null;
-    unassignModel.value = null;
-    unassignClientID.value = null;
-    unassignClientName.value = null;
+    unassignWorkbenchID.value = null;
+    workbench_devices.value = [];
 }
 
-function openUnassignModal(serial_number, brand, category, model, client_id, client_name) {
-    showUnassignModal.value = true;
+async function openUnassignModal(serial_number, workbench_id) {
+    console.log("Selected Item:", serial_number);
+    console.log("Workbench ID:", workbench_id);
 
     unassignSerial.value = serial_number;
-    unassignBrand.value = brand;
-    unassignCategory.value = category;
-    unassignModel.value = model;
-    unassignClientID.value = client_id;
-    unassignClientName.value = client_name;
+    unassignWorkbenchID.value = workbench_id;
 
+    console.log(unassignWorkbenchID.value)
+
+    showUnassignModal.value = true;
+
+
+    try {
+        if (workbench_id == null){
+            return
+        }
+
+        const token = localStorage.getItem('token');
+        const response = await axios.get(`${useBaseURLComposable()}get-items/`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            params: {
+                workbench_id: workbench_id,
+            }
+        });
+
+        workbench_devices.value = response.data
+        console.log(workbench_devices.value)
+
+    } catch (error) {
+        if (error.response?.status === 401) {
+            router.push({name: 'UserLogin' });
+            alert("Please Log In Again")
+        }
+        console.error('Error creating item:', error.response?.data || error.message);
+        alert("Failed to find item. Check console.");
+    }    
 }
 
 async function confirmUnassignItem() {
     try {
         console.log(unassignSerial)
         const token = localStorage.getItem('token');
-        await axios.post(`${useBaseURLComposable()}unassign-item/`, null, {
+        const response = await axios.post(`${useBaseURLComposable()}unassign-item/`, null, {
             headers: {
                 Authorization: `Bearer ${token}`
             },
@@ -510,16 +569,52 @@ async function confirmUnassignItem() {
             }
         });
         items.value = items.value.filter(item => item.serial_number !== unassignSerial.value)
-        console.log("Item Has Been Unassigned")
+        alert(response.data.message)
+        console.log(response.data.message)
         closeUnassignModal()
     } catch (error) {
-        console.error(
-        "Error creating item:",
-        error.response?.data || error.message
-        );
-        console.error("Detail:", error.response?.data?.detail);
+         const errorData = error.response?.data?.detail;
 
-        alert("Failed to find item. Check console.");
+        console.error("Technical Error:", errorData?.error);
+
+        alert(errorData?.message || "Failed to unassign devices");
+    }
+}
+
+async function confirmUnassignWorkbench(workbench_id) {
+    try {
+        console.log(workbench_id)
+        const token = localStorage.getItem('token');
+        const response = await axios.post(`${useBaseURLComposable()}unassign-workbench/`, null, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            params: {
+                workbench_id: workbench_id,
+            }
+        });
+
+        // items.value = items.value.filter(item => item.serial_number !== unassignSerial.value)
+
+        const unassignedSerialNumbers = response.data.serial_numbers;
+
+        console.log("unassignedSerialNumbers: ", unassignedSerialNumbers)
+
+        items.value = items.value.filter(
+            item => !unassignedSerialNumbers.includes(item.serial_number)
+        );
+
+        alert(response.data.message)
+        console.log(response.data.message)
+        console.log(response.data.serial_numbers)
+        closeUnassignModal()
+
+    } catch (error) {
+         const errorData = error.response?.data?.detail;
+
+        console.error("Technical Error:", errorData?.error);
+
+        alert(errorData?.message || "Failed to unassign devices");
     }
 }
 

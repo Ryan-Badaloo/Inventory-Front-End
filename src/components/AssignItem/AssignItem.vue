@@ -1,7 +1,7 @@
 <template>
 
     <div>
-<!-- THIS DISPLAYS THE SEARCH BAR AND RADIO BUTTONS ////////////////////////////////////////////////////////////-->
+        <!-- THIS DISPLAYS THE SEARCH BAR AND RADIO BUTTONS ////////////////////////////////////////////////////////////-->
         <div>
             <div class="grid grid-cols-4 gap-4 p-2">
                 <!-- Device Type Search Bar -->
@@ -233,7 +233,7 @@
             </div>
         </div>
 
-<!-- THIS DISPLAYS THE SEARCH RESULTS TABLE ///////////////////////////////////////////////////////////////////-->
+        <!-- THIS DISPLAYS THE SEARCH RESULTS TABLE ///////////////////////////////////////////////////////////////////-->
         <SectionTemplate v-if="items.length > 0" template-name="Assign Devices">
             <div class="relative overflow-x-auto">
                 <table class="w-full text-sm text-left rtl:text-right text-gray-500">
@@ -258,7 +258,7 @@
                                 Status
                             </th>
                             <th scope="col" class="px-6 py-3">
-                                Client ID
+                                Workbench
                             </th>
                         </tr>
                     </thead>
@@ -283,7 +283,7 @@
                                 {{ item.status_description }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ item.client_id }}
+                                {{ item.workbench_id }}
                             </td>
                             <td class="px-6 py-4 inline-block align-middle">
                                     <button @click="add_to_cart(item)" class="material-icons !text-4xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
@@ -337,7 +337,7 @@
                                 Status
                             </th>
                             <th scope="col" class="px-6 py-3">
-                                Client ID
+                                Workbench
                             </th>
                         </tr>
                     </thead>
@@ -362,7 +362,7 @@
                                 {{ item.status_description }}
                             </td>
                             <td class="px-6 py-4">
-                                {{ item.client_id }}
+                                {{ item.workbench_id }}
                             </td>
                             <td class="px-6 py-4 inline-block align-middle">
                                 <button @click="remove_from_cart(item)" class="material-icons !text-4xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
@@ -388,8 +388,8 @@
             </div>
             
             <div class="flex justify-between">
-                <AddItemButton button-name="Assign To Client" @click="assign_items()"/>
-                <AddItemButton button-name="Assign As Workbench" @click="assign_as_workbench()"/>
+                <AddItemButton button-name="Assign To Client" @click="assign_items(false)"/>
+                <AddItemButton button-name="Assign As Workbench" @click="assign_items(true)"/>
             </div>
 
         </SectionTemplate>
@@ -433,6 +433,8 @@ const allClients = ref()
 
 const assignClientName = ref("")
 const assignClient = ref(null);
+
+
 
 const test_brand = ref('');
 const test_category = ref('Tablet');
@@ -540,57 +542,64 @@ async function get_clients() {
     }
 }
 
-async function assign_items() {
+async function assign_items(workbench) {
     console.log(assignClient.value)
     console.log(assignClient.value?.email)
 
     console.log(cart.value)
+
+    // Validate selected client
+    if (!assignClient.value?.client_id) {
+        alert("Please select a client");
+        return;
+    }
+
+    // Validate cart
+    if (cart.value.length === 0) {
+        alert("Please select at least one device.");
+        return;
+    }
+
+    const deviceSerialNumbers = cart.value.map(device => device.serial_number)
+    console.log(deviceSerialNumbers)
+
     const token = localStorage.getItem('token');
 
-    
-
     try {
-        for (const device of [...cart.value]) {
-            console.log(device.serial_number)
+        console.log(deviceSerialNumbers)
 
-            if (!assignClient.value?.client_id) {
-                alert("Please select a client")
-                return
-            } else {
-                const response = await axios.put(`${useBaseURLComposable()}assign-device/`, {}, {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    },
-                    params: {
-                        device_sn: device.serial_number,
-                        client_id: assignClient.value?.client_id
-                    }
-                });
-                console.log(response.data)
-
-                // Remove device from cart immediately
-                cart.value = cart.value.filter(
-                    item => item.devices_id !== device.devices_id
-                );
-
-                // Remove device from available items immediately
-                items.value = items.value.filter(
-                    item => item.devices_id !== device.devices_id
-                );
-                
+        
+        const response = await axios.put(`${useBaseURLComposable()}assign-device/`, deviceSerialNumbers, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            params: {
+                client_id: assignClient.value?.client_id,
+                workbench
             }
-        }
+        });
 
-        alert("Assignment was successful")
+        console.log(response.data)
+
+        const assignedSerialNumbers = response.data.serial_numbers;
+
+        cart.value = cart.value.filter(
+            item => !assignedSerialNumbers.includes(item.serial_number)
+        );
+
+        items.value = items.value.filter(
+            item => !assignedSerialNumbers.includes(item.serial_number)
+        );
+            
+        alert(response.data.message)
+        console.log(response.data.message)
 
     } catch (error) {
-        console.error(
-        "Error creating item:",
-        error.response?.data || error.message
-        );
-        console.error("Detail:", error.response?.data?.detail);
+        const errorData = error.response?.data?.detail;
 
-        alert("Failed to assign Device. Check console.");
+        console.error("Technical Error:", errorData?.error);
+
+        alert(errorData?.message || "Failed to assign devices");
     }
     
     

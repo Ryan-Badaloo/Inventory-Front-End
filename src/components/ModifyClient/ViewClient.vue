@@ -42,6 +42,9 @@
                                     Branch
                                 </th>
                                 <th scope="col" class="px-6 py-3">
+                                    Unit
+                                </th>
+                                <th scope="col" class="px-6 py-3">
                                     Date Created
                                 </th>
                                 <th scope="col" class="px-6 py-3">
@@ -90,6 +93,9 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     {{ client.branch_name }}
+                                </td>
+                                <td class="px-6 py-4">
+                                    {{ client.unit_name }}
                                 </td>
                                 <td class="px-6 py-4">
                                     {{ client.date_created }}

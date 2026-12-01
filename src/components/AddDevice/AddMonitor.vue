@@ -143,59 +143,18 @@
                 <TextLabel labelFor="monitor_type" fieldName="Monitor Type: "/>
             </div>
 
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="monitor_function" :class="[option_field_class]" class="bg-white" v-model.number="monitor_function" :required="true">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="monitor_function in monitor_functions" :key="monitor_function.monitor_function_id" :value=monitor_function.monitor_function_id class="text-black">{{ monitor_function.monitor_function_description }}</option>
-
-                </select>
-                <TextLabel labelFor="monitor_function" fieldName="Monitor Function: " :required="true"/>
-            </div>
         </div>
 
 
-        <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="monitor_parish" :class="[option_field_class]" class="bg-white" v-model="monitor_parish">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                </select>
-                <TextLabel labelFor="monitor_parish" fieldName="Parish" />
-            </div>
-            
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="monitor_location_type" :class="[option_field_class]" class="bg-white" v-model="monitor_location_type">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                </select>
-                <TextLabel labelFor="monitor_location_type" fieldName="Location Type" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="monitor_location" :class="[option_field_class]" class="bg-white" v-model="monitor_location">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                </select>
-                <TextLabel labelFor="monitor_location" fieldName="Location" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="monitor_division" :class="[option_field_class]" class="bg-white" v-model="monitor_division">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-                </select>
-                <TextLabel labelFor="monitor_division" fieldName="Division" />
-            </div>
-
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="monitor_branch" :class="[option_field_class]" class="bg-white" v-model.number="monitor_branch">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                </select>
-                <TextLabel labelFor="monitor_branch" fieldName="Branch" />
-            </div>
-        </div>
+        <LocationOptions
+            prefix="monitor"
+            v-model:parish="monitor_parish"
+            v-model:location-type="monitor_location_type"
+            v-model:location="monitor_location"
+            v-model:unit="monitor_unit"
+            v-model:division="monitor_division"
+            v-model:branch="monitor_branch"
+        />
 
         <CommentField id="monitor_comment" labelFor="monitor_comment" fieldName="Comment: " v-model="monitor_comment"/>
         
@@ -228,7 +187,7 @@ import '@vuepic/vue-datepicker/dist/main.css';
 import axios from 'axios';
 import {useBaseURLComposable} from '@/composable/useUrlcomposable'
 
-import { getWorkbenches, getStatuses, getMonitorTypes, getMonitorFunctions, getDivisions, option_field_class, date_field_class, getLocations, getParishes, getLocationTypes, getParishLocations, getParishDivisions, getLocationParishes, getLocationDivisions, getBranches, getDivisionBranches } from '@/utils/descriptions';
+import { getWorkbenches, getStatuses, getMonitorTypes, getDivisions, option_field_class, date_field_class, getLocations, getParishes, getLocationTypes, getParishLocations, getParishDivisions, getLocationParishes, getLocationDivisions, getBranches, getDivisionBranches } from '@/utils/descriptions';
 
 import AddItemButton from '@/components/AddItemButton.vue';
 import TextField from '@/components/Fields/TextField.vue';
@@ -241,7 +200,6 @@ const workbenches = ref([])
 const branches = ref([])
 const statuses = ref([])
 const monitor_types = ref([])
-const monitor_functions = ref([])
 const divisions = ref([])
 const locations = ref([])
 const parishes = ref([])
@@ -255,8 +213,6 @@ onMounted(async () => {
 
     monitor_types.value = await getMonitorTypes();
 
-    monitor_functions.value = await getMonitorFunctions();
-
     divisions.value = await getDivisions();
 
     branches.value = await getBranches();
@@ -267,13 +223,6 @@ onMounted(async () => {
     
     locationTypes.value = await getLocationTypes();
 
-    if (monitor_location.value) {
-        locationChange(monitor_location.value)
-    } else if (monitor_parish.value) {
-        parishChange(monitor_parish.value)
-    }
-
-
   } catch (err) {
     console.error("Failed to load something", err);
   }
@@ -283,8 +232,8 @@ const fieldNames = [
   "brand", "model", "serial_number", "inventory_number",
   "delivery_date", "deployment_date", "bos_date", "supplier_name", "device_cost", "status",
   "warranty_start_date", "warranty_end_date", "returned_date",
-  "manufactured_date", "size", "type", "function",
-  "parish", "location_type", "location", 
+  "manufactured_date", "size", "type",
+  "parish", "location_type", "location", "unit", 
   "division", "branch", "physical_location", "comment", "workbench"
 ];
 
@@ -319,73 +268,18 @@ const {
     monitor_manufactured_date,
     monitor_size,
     monitor_type,
-    monitor_function,
 
     monitor_parish,
     monitor_location_type,
     monitor_location,
+    monitor_unit,
     monitor_division,
     monitor_branch,
     monitor_comment,
     monitor_workbench,
 } = monitorRefs;
 
-async function parishChange(parishValue) {
-    if (monitor_location.value == null || !monitor_location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-        console.log(locations.value);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (monitor_branch.value == null || !monitor_branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-        console.log(branches.value);
-    }
-}
-
-
-watch (
-    monitor_parish, async (newParish, oldParish) => {
-
-        console.log("Parish changed:", newParish);
-        console.log("Parish value:", monitor_parish.value, "type:", typeof monitor_parish.value);
-        console.log("location value:", monitor_location.value, "type:", typeof monitor_location.value);
-
-        parishChange(newParish)
-    }
-)
-
-watch (
-    monitor_division, async (newDivision, oldDivision) => {
-
-        console.log("Division changed:", newDivision);
-        console.log("Division value:", monitor_division.value, "type:", typeof monitor_division.value);
-        console.log("Branch value:", monitor_branch.value, "type:", typeof monitor_branch.value);
-
-        divisionChange(newDivision)
-    }
-)
 
 function resetUPSForm() {
   Object.keys(monitorRefs).forEach(key => {
@@ -421,11 +315,11 @@ async function addMonitor() {
         manufactured_date: formatDate(monitor_manufactured_date.value),
         monitor_size: monitor_size.value,
         monitor_type_id: monitor_type.value,
-        monitor_function_id: monitor_function.value,
 
         parish_id: monitor_parish.value,
         ltype_id: monitor_location_type.value,
         location_id: monitor_location.value,
+        unit_id: monitor_unit.value,
         division_id: monitor_division.value,
         branch_id: monitor_branch.value,
         comment: monitor_comment.value,

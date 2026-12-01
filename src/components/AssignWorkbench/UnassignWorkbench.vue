@@ -282,6 +282,10 @@ async function openUnassignModal(workbench_id) {
     showUnassignModal.value = true;
 
     try {
+        if (workbench_id == null){
+            return
+        }
+        
         const token = localStorage.getItem('token');
         const response = await axios.get(`${useBaseURLComposable()}get-items/`, {
             headers: {

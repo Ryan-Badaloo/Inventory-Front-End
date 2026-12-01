@@ -96,19 +96,19 @@
             <div v-if="category == 'Laptop'">
                 <div class="grid grid-cols-2 gap-x-6">
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="hard_disk_capacity" :class="[option_field_class]" class="bg-white" v-model="hard_disk_capacity" :required="true">
+                        <select id="hard_disk_capacity" :class="[option_field_class]" class="bg-white" v-model="hard_disk_capacity">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="hard_disk_capacity in hard_disk_capacities" :key="hard_disk_capacity.hard_disk_capacity_id" :value=hard_disk_capacity.hard_disk_capacity_id class="text-black">{{ hard_disk_capacity.hard_disk_capacity_description }}</option>
                         </select>
-                        <TextLabel labelFor="hard_disk_capacity" fieldName="Hard Disk Capacity:" :required="true"/>
+                        <TextLabel labelFor="hard_disk_capacity" fieldName="Hard Disk Capacity:"/>
                     </div>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="memory_capacity" :class="[option_field_class]" class="bg-white" v-model="memory_capacity" :required="true">
+                        <select id="memory_capacity" :class="[option_field_class]" class="bg-white" v-model="memory_capacity">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="memory_capacity in memory_capacities" :key="memory_capacity.memory_capacity_id" :value=memory_capacity.memory_capacity_id class="text-black">{{ memory_capacity.memory_capacity_description }}</option>
                         </select>
-                        <TextLabel labelFor="memory_capacity" fieldName="Memory Capacity:" :required="true"/>
+                        <TextLabel labelFor="memory_capacity" fieldName="Memory Capacity:"/>
                     </div>
 
                     <!-- warranty start date -->
@@ -171,11 +171,11 @@
                     <TextField id="memory_type" labelFor="memory_type" fieldName="Memory Type: " v-model="memory_type"/>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="operating_system" :class="[option_field_class]" class="bg-white" v-model="operating_system" :required="true">
+                        <select id="operating_system" :class="[option_field_class]" class="bg-white" v-model="operating_system">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="operating_system in operating_systems" :key="operating_system.operating_system_id" :value=operating_system.operating_system_id class="text-black">{{ operating_system.operating_system_description }}</option>
                         </select>
-                        <TextLabel labelFor="operating_system" fieldName="Operating System:" :required="true"/>
+                        <TextLabel labelFor="operating_system" fieldName="Operating System:"/>
                     </div>
 
                     <div class="flex flex-row-reverse mb-6 group">
@@ -189,21 +189,21 @@
                     <TextField id="processor_speed" labelFor="processor_speed" fieldName="Processor Speed: " v-model="processor_speed"/>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="processor_type" :class="[option_field_class]" class="bg-white" v-model="processor_type" :required="true">
+                        <select id="processor_type" :class="[option_field_class]" class="bg-white" v-model="processor_type">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="processor_type in processor_types" :key="processor_type.processor_type_id" :value=processor_type.processor_type_id class="text-black">{{ processor_type.processor_type_description }}</option>
                         </select>
-                        <TextLabel labelFor="processor_type" fieldName="Processor Type:" :required="true"/>
+                        <TextLabel labelFor="processor_type" fieldName="Processor Type:"/>
                     </div>
 
                     <TextField id="computer_name" labelFor="computer_name" fieldName="Computer Name: " v-model="computer_name"/>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="microsoft_office_version" :class="[option_field_class]" class="bg-white" v-model="microsoft_office_version" :required="true">
+                        <select id="microsoft_office_version" :class="[option_field_class]" class="bg-white" v-model="microsoft_office_version">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="microsoft_office_version in microsoft_office_versions" :key="microsoft_office_version.microsoft_office_version_id" :value=microsoft_office_version.microsoft_office_version_id class="text-black">{{ microsoft_office_version.microsoft_office_version_description }}</option>
                         </select>
-                        <TextLabel labelFor="microsoft_office_version" fieldName="MS Office Version:" :required="true"/>
+                        <TextLabel labelFor="microsoft_office_version" fieldName="MS Office Version:"/>
                     </div>
 
                     <TextField id="antivirus" labelFor="antivirus" fieldName="Antivirus: " v-model="antivirus"/>
@@ -215,19 +215,19 @@
             <div v-if="category == 'Desktop'">
                 <div class="grid grid-cols-2 gap-x-6">
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="hard_disk_capacity" :class="[option_field_class]" class="bg-white" v-model="hard_disk_capacity" :required="true">
+                        <select id="hard_disk_capacity" :class="[option_field_class]" class="bg-white" v-model="hard_disk_capacity">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="hard_disk_capacity in hard_disk_capacities" :key="hard_disk_capacity.hard_disk_capacity_id" :value=hard_disk_capacity.hard_disk_capacity_id class="text-black">{{ hard_disk_capacity.hard_disk_capacity_description }}</option>
                         </select>
-                        <TextLabel labelFor="hard_disk_capacity" fieldName="Hard Disk Capacity:" :required="true"/>
+                        <TextLabel labelFor="hard_disk_capacity" fieldName="Hard Disk Capacity:"/>
                     </div>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="memory_capacity" :class="[option_field_class]" class="bg-white" v-model="memory_capacity" :required="true">
+                        <select id="memory_capacity" :class="[option_field_class]" class="bg-white" v-model="memory_capacity">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="memory_capacity in memory_capacities" :key="memory_capacity.memory_capacity_id" :value=memory_capacity.memory_capacity_id class="text-black">{{ memory_capacity.memory_capacity_description }}</option>
                         </select>
-                        <TextLabel labelFor="memory_capacity" fieldName="Memory Capacity:" :required="true"/>
+                        <TextLabel labelFor="memory_capacity" fieldName="Memory Capacity:"/>
                     </div>
 
                     <!-- warranty start date -->
@@ -291,11 +291,11 @@
 
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="operating_system" :class="[option_field_class]" class="bg-white" v-model="operating_system" :required="true">
+                        <select id="operating_system" :class="[option_field_class]" class="bg-white" v-model="operating_system">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="operating_system in operating_systems" :key="operating_system.operating_system_id" :value=operating_system.operating_system_id class="text-black">{{ operating_system.operating_system_description }}</option>
                         </select>
-                        <TextLabel labelFor="operating_system" fieldName="Operating System:" :required="true"/>
+                        <TextLabel labelFor="operating_system" fieldName="Operating System:"/>
                     </div>
 
                     <div class="flex flex-row-reverse mb-6 group">
@@ -309,21 +309,21 @@
                     <TextField id="processor_speed" labelFor="processor_speed" fieldName="Processor Speed: " v-model="processor_speed"/>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="processor_type" :class="[option_field_class]" class="bg-white" v-model="processor_type" :required="true">
+                        <select id="processor_type" :class="[option_field_class]" class="bg-white" v-model="processor_type">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="processor_type in processor_types" :key="processor_type.processor_type_id" :value=processor_type.processor_type_id class="text-black">{{ processor_type.processor_type_description }}</option>
                         </select>
-                        <TextLabel labelFor="processor_type" fieldName="Processor Type:" :required="true"/>
+                        <TextLabel labelFor="processor_type" fieldName="Processor Type:"/>
                     </div>
 
                     <TextField id="computer_name" labelFor="computer_name" fieldName="Computer Name: " v-model="computer_name"/>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="microsoft_office_version" :class="[option_field_class]" class="bg-white" v-model="microsoft_office_version" :required="true">
+                        <select id="microsoft_office_version" :class="[option_field_class]" class="bg-white" v-model="microsoft_office_version">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="microsoft_office_version in microsoft_office_versions" :key="microsoft_office_version.microsoft_office_version_id" :value=microsoft_office_version.microsoft_office_version_id class="text-black">{{ microsoft_office_version.microsoft_office_version_description }}</option>
                         </select>
-                        <TextLabel labelFor="microsoft_office_version" fieldName="MS Office Version:" :required="true"/>
+                        <TextLabel labelFor="microsoft_office_version" fieldName="MS Office Version:"/>
                     </div>
 
                     <TextField id="antivirus" labelFor="antivirus" fieldName="Antivirus: " v-model="antivirus"/>
@@ -346,19 +346,19 @@
             <div v-if="category == 'Server'">
                 <div class="grid grid-cols-2 gap-x-6">
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="hard_disk_capacity" :class="[option_field_class]" class="bg-white" v-model="hard_disk_capacity" :required="true">
+                        <select id="hard_disk_capacity" :class="[option_field_class]" class="bg-white" v-model="hard_disk_capacity">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="hard_disk_capacity in hard_disk_capacities" :key="hard_disk_capacity.hard_disk_capacity_id" :value=hard_disk_capacity.hard_disk_capacity_id class="text-black">{{ hard_disk_capacity.hard_disk_capacity_description }}</option>
                         </select>
-                        <TextLabel labelFor="hard_disk_capacity" fieldName="Hard Disk Capacity:" :required="true"/>
+                        <TextLabel labelFor="hard_disk_capacity" fieldName="Hard Disk Capacity:"/>
                     </div>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="memory_capacity" :class="[option_field_class]" class="bg-white" v-model="memory_capacity" :required="true">
+                        <select id="memory_capacity" :class="[option_field_class]" class="bg-white" v-model="memory_capacity">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="memory_capacity in memory_capacities" :key="memory_capacity.memory_capacity_id" :value=memory_capacity.memory_capacity_id class="text-black">{{ memory_capacity.memory_capacity_description }}</option>
                         </select>
-                        <TextLabel labelFor="memory_capacity" fieldName="Memory Capacity:" :required="true"/>
+                        <TextLabel labelFor="memory_capacity" fieldName="Memory Capacity:"/>
                     </div>
 
                     <!-- warranty start date -->
@@ -422,11 +422,11 @@
 
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="operating_system" :class="[option_field_class]" class="bg-white" v-model="operating_system" :required="true">
+                        <select id="operating_system" :class="[option_field_class]" class="bg-white" v-model="operating_system">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="operating_system in operating_systems" :key="operating_system.operating_system_id" :value=operating_system.operating_system_id class="text-black">{{ operating_system.operating_system_description }}</option>
                         </select>
-                        <TextLabel labelFor="operating_system" fieldName="Operating System:" :required="true"/>
+                        <TextLabel labelFor="operating_system" fieldName="Operating System:"/>
                     </div>
 
                     <div class="flex flex-row-reverse mb-6 group">
@@ -440,21 +440,21 @@
                     <TextField id="processor_speed" labelFor="processor_speed" fieldName="Processor Speed: " v-model="processor_speed"/>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="processor_type" :class="[option_field_class]" class="bg-white" v-model="processor_type" :required="true">
+                        <select id="processor_type" :class="[option_field_class]" class="bg-white" v-model="processor_type">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="processor_type in processor_types" :key="processor_type.processor_type_id" :value=processor_type.processor_type_id class="text-black">{{ processor_type.processor_type_description }}</option>
                         </select>
-                        <TextLabel labelFor="processor_type" fieldName="Processor Type:" :required="true"/>
+                        <TextLabel labelFor="processor_type" fieldName="Processor Type:"/>
                     </div>
 
                     <TextField id="computer_name" labelFor="computer_name" fieldName="Computer Name: " v-model="computer_name"/>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="microsoft_office_version" :class="[option_field_class]" class="bg-white" v-model="microsoft_office_version" :required="true">
+                        <select id="microsoft_office_version" :class="[option_field_class]" class="bg-white" v-model="microsoft_office_version">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="microsoft_office_version in microsoft_office_versions" :key="microsoft_office_version.microsoft_office_version_id" :value=microsoft_office_version.microsoft_office_version_id class="text-black">{{ microsoft_office_version.microsoft_office_version_description }}</option>
                         </select>
-                        <TextLabel labelFor="microsoft_office_version" fieldName="MS Office Version:" :required="true"/>
+                        <TextLabel labelFor="microsoft_office_version" fieldName="MS Office Version:"/>
                     </div>
 
                     <TextField id="antivirus" labelFor="antivirus" fieldName="Antivirus: " v-model="antivirus"/>
@@ -491,19 +491,19 @@
             <div v-if="category == 'Tablet'">
                 <div class="grid grid-cols-2 gap-x-6">
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="hard_disk_capacity" :class="[option_field_class]" class="bg-white" v-model="hard_disk_capacity" :required="true">
+                        <select id="hard_disk_capacity" :class="[option_field_class]" class="bg-white" v-model="hard_disk_capacity">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="hard_disk_capacity in hard_disk_capacities" :key="hard_disk_capacity.hard_disk_capacity_id" :value=hard_disk_capacity.hard_disk_capacity_id class="text-black">{{ hard_disk_capacity.hard_disk_capacity_description }}</option>
                         </select>
-                        <TextLabel labelFor="hard_disk_capacity" fieldName="Hard Disk Capacity:" :required="true"/>
+                        <TextLabel labelFor="hard_disk_capacity" fieldName="Hard Disk Capacity:"/>
                     </div>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="memory_capacity" :class="[option_field_class]" class="bg-white" v-model="memory_capacity" :required="true">
+                        <select id="memory_capacity" :class="[option_field_class]" class="bg-white" v-model="memory_capacity">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="memory_capacity in memory_capacities" :key="memory_capacity.memory_capacity_id" :value=memory_capacity.memory_capacity_id class="text-black">{{ memory_capacity.memory_capacity_description }}</option>
                         </select>
-                        <TextLabel labelFor="memory_capacity" fieldName="Memory Capacity:" :required="true"/>
+                        <TextLabel labelFor="memory_capacity" fieldName="Memory Capacity:"/>
                     </div>  
 
                     <!-- warranty start date -->
@@ -551,11 +551,11 @@
                     <TextField id="device_size" labelFor="device_size" fieldName="Device Size: " v-model="device_size"/>
 
                     <div class="flex flex-row-reverse mb-6 group">
-                        <select id="operating_system" :class="[option_field_class]" class="bg-white" v-model="operating_system" :required="true">
+                        <select id="operating_system" :class="[option_field_class]" class="bg-white" v-model="operating_system">
                             <option :value=null selected class="text-blue-100"></option>
                             <option v-for="operating_system in operating_systems" :key="operating_system.operating_system_id" :value=operating_system.operating_system_id class="text-black">{{ operating_system.operating_system_description }}</option>
                         </select>
-                        <TextLabel labelFor="operating_system" fieldName="Operating System:" :required="true"/>
+                        <TextLabel labelFor="operating_system" fieldName="Operating System:"/>
                     </div>
 
                     <TextField id="imei_number" labelFor="imei_number" fieldName="IMEI Number: " v-model="imei_number"/>
@@ -1001,74 +1001,24 @@
                         <TextLabel labelFor="monitor_type" fieldName="Monitor Type: "/>
                     </div>
 
-                    <div class="flex flex-row-reverse mb-6 group">
-                        <select id="monitor_function" :class="[option_field_class]" class="bg-white" v-model.number="monitor_function">
-                            <option :value=null selected class="text-blue-100"></option>
-                            <option v-for="monitor_function in monitor_functions" :key="monitor_function.monitor_function_id" :value=monitor_function.monitor_function_id class="text-black">{{ monitor_function.monitor_function_description }}</option>
 
-                        </select>
-                        <TextLabel labelFor="function" fieldName="Monitor Function: "/>
-                    </div>
                 </div>                
             </div>
 
             
 
+            <LocationOptions
+                v-if="deviceData"
+                prefix="update_device"
+                v-model:parish="parish"
+                v-model:locationType="location_type"
+                v-model:location="location"
+                v-model:unit="unit"
+                v-model:division="division"
+                v-model:branch="branch"
+                :required="false"
+            />
 
-            <!-- THIS IS THE LOCATIONS SECTION -->
-            <div class="mt-8 grid grid-cols-2 gap-x-6">
-
-                <div class="flex flex-row-reverse mb-6 group">
-                    <select id="parish" :class="[option_field_class]" class="bg-white" v-model.number="parish">
-                        <option :value=null selected class="text-blue-100"></option>
-                        <option v-for="parish in parishes" :key="parish.parish_id" :value=parish.parish_id class="text-black">{{ parish.parish_name }}</option>
-                    </select>
-                    <TextLabel labelFor="parish" fieldName="Parish" />
-                </div>
-                
-                <div class="flex flex-row-reverse mb-6 group">
-                    <select id="location_type" :class="[option_field_class]" class="bg-white" v-model.number="location_type">
-                        <option :value=null selected class="text-blue-100"></option>
-                        <option v-for="location_type in locationTypes" :key="location_type.ltype_id" :value=location_type.ltype_id class="text-black">{{ location_type.ltype_name }}</option>
-                    </select>
-                    <TextLabel labelFor="location_type" fieldName="Location Type" />
-                </div>
-
-                <div class="flex flex-row-reverse mb-6 group">
-                    <select id="location" :class="[option_field_class]" class="bg-white" v-model.number="location">
-                        <option :value=null selected class="text-blue-100"></option>
-                        <option v-for="location in locations" :key="location.location_id" :value=location.location_id class="text-black">{{ location.location_name }}</option>
-                    </select>
-                    <TextLabel labelFor="location" fieldName="Location" />
-                </div>
-
-                <div class="flex flex-row-reverse mb-6 group">
-                    <select id="division" :class="[option_field_class]" class="bg-white" v-model.number="division">
-                        <option :value=null selected class="text-blue-100"></option>
-                        <option v-for="division in divisions" :key="division.division_id" :value=division.division_id class="text-black">{{ division.division_name }}</option>
-                    </select>
-                    <TextLabel labelFor="division" fieldName="Division" />
-                </div>
-
-                <div class="flex flex-row-reverse mb-6 group">
-                    <select id="branch" :class="[option_field_class]" class="bg-white" v-model.number="branch">
-                        <option :value=null selected class="text-blue-100"></option>
-                        <option v-for="branch in branches" :key="branch.branch_id" :value=branch.branch_id class="text-black">{{ branch.branch_name }}</option>
-                    </select>
-                    <TextLabel labelFor="branch" fieldName="Branch" />
-                </div>
-            </div>
-
-            <!-- THIS IS THE WORKBENCH SECTION -->
-            <div class="mt-8 grid grid-cols-2 gap-x-6">
-                <div class="flex flex-row-reverse mb-6 group">
-                    <select id="workbench" :class="[option_field_class]" class="bg-white" v-model.number="workbench">
-                        <option :value=null selected class="text-blue-100"></option>
-                        <option v-for="workbench in workbenches" :key="workbench.workbench_id" :value=workbench.workbench_id class="text-black">{{ workbench.workbench_name }}</option>
-                    </select>
-                    <TextLabel labelFor="workbench" fieldName="Workbench" />
-                </div>
-            </div>
             
 
             <div class="flex justify-around">
@@ -1117,11 +1067,12 @@ import { onClickOutside } from '@vueuse/core'
 import { useRoute, useRouter } from 'vue-router';
 
 import AddItemButton from '@/components/AddItemButton.vue';
+import LocationOptions from '@/components/AddDevice/LocationOptions.vue';
 
 import TextField from '@/components/Fields/TextField.vue';
 import TextLabel from '@/components/Fields/TextLabel.vue';
 
-import { getProcessorTypes, getMicrosoftOfficeVersions, getHardDiskCapacities, getMemoryCapacities, getOperatingSystems, getBagFabricTypes, getBagTypes, getWorkbenches, getStatuses, getDivisions, getRaidTypes, getMonitorFunctions, getMonitorTypes, getMeetingRooms, getCRAVEquipmentTypes, getSpeakerTypes, getCPUTypes, getFormFactors, getConnectionTypes, getPrinterFeatures, option_field_class, date_field_class, getLocations, getParishes, getLocationTypes, getParishLocations, getParishDivisions, getLocationParishes, getLocationDivisions, getDivisionBranches, getBranches } from '@/utils/descriptions';
+import { getProcessorTypes, getMicrosoftOfficeVersions, getHardDiskCapacities, getMemoryCapacities, getOperatingSystems, getBagFabricTypes, getBagTypes, getWorkbenches, getStatuses, getRaidTypes, getMonitorTypes, getMeetingRooms, getCRAVEquipmentTypes, getSpeakerTypes, getCPUTypes, getFormFactors, getConnectionTypes, getPrinterFeatures, option_field_class, date_field_class } from '@/utils/descriptions';
 
 
 const route = useRoute();
@@ -1141,12 +1092,7 @@ const hard_disk_capacities = ref([])
 const memory_capacities = ref([])
 const operating_systems = ref([])
 const workbenches = ref([])
-const branches = ref([])
 const statuses = ref([])
-const divisions = ref([])
-const locations = ref([])
-const parishes = ref([])
-const locationTypes = ref([])
 const cpu_types = ref([])
 const connection_types = ref([])
 const features = ref([]);
@@ -1155,7 +1101,6 @@ const speaker_types = ref([])
 const crav_equipment_types = ref([])
 const meeting_rooms = ref([])
 const monitor_types = ref([])
-const monitor_functions = ref([])
 const raid_types = ref([])
 const bag_types = ref([])
 const bag_fabric_types = ref([])
@@ -1182,11 +1127,11 @@ const fieldNames = [
     "printer_features",
     "crav_equipment_type", "name", "meeting_room",
     "number_ports", "firmware_type", "firmware_version", "device_name",
-    "size", "monitor_function", "monitor_type",
+    "size", "monitor_type",
     "bag_exists", "bag_type", "bag_brand", "bag_model", "bag_ministry_number", "bag_fabric_type", "bag_delivery_date", "bag_assignment_date", "bag_status", "bag_bos_date", 
     "adapter_exists", "adapter_serial_number", "adapter_brand", "adapter_model", "adapter_ministry_number", "adapter_delivery_date", "adapter_assignment_date", "adapter_status", "adapter_bos_date",  
 
-    "parish", "location_type", "location", "division", "branch", "comment", "workbench"
+    "parish", "location_type", "location", "unit", "division", "branch", "comment", "workbench"
 ];
 
 const refs = {};
@@ -1258,7 +1203,6 @@ const {
     device_name,
     size,
     monitor_type,
-    monitor_function,
 
     bag_exists,
     bag_type, 
@@ -1284,6 +1228,7 @@ const {
     parish,
     location_type,
     location,
+    unit,
     division,
     branch,
     comment,
@@ -1310,16 +1255,6 @@ onMounted(async () => {
 
     statuses.value = await getStatuses();
 
-    divisions.value = await getDivisions();
-
-    branches.value = await getBranches();
-
-    locations.value = await getLocations();
-
-    parishes.value = await getParishes();
-
-    locationTypes.value = await getLocationTypes();
-
     cpu_types.value = await getCPUTypes();
 
     form_factors.value = await getFormFactors();
@@ -1338,19 +1273,10 @@ onMounted(async () => {
 
     monitor_types.value = await getMonitorTypes();
 
-    monitor_functions.value = await getMonitorFunctions();
-
     bag_fabric_types.value = await getBagFabricTypes(); 
     
     bag_types.value = await getBagTypes();
 
-    if (parish.value) {
-        parishChange(parish.value)
-    }
-
-    if (division.value) {
-        divisionChange(division.value)
-    }
 
     dropdownsLoaded.value = true;
 
@@ -1359,67 +1285,7 @@ onMounted(async () => {
   }
 });
 
-async function parishChange(parishValue) {
-    if (location.value == null || !location.value) {
 
-        try {
-        locations.value = await getParishLocations(parishValue);
-
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter Parish Change If");
-        locations.value = await getParishLocations(parishValue);
-    }
-}
-
-async function divisionChange(divisionValue) {
-    if (branch.value == null || !branch.value) {
-
-        try {
-        branches.value = await getDivisionBranches(divisionValue);
-
-
-        } catch (err) {
-        console.error(err);
-        }
-    } else {
-        console.log("Did not enter division Change If");
-        branches.value = await getDivisionBranches(divisionValue);
-    }
-}
-
-watch (
-    parish, async (newParish, oldParish) => {
-
-        // console.log("Parish changed:", newParish);
-        // console.log("Parish value:", parish.value, "type:", typeof parish.value);
-        // console.log("location value:", location.value, "type:", typeof location.value);
-
-        if (newParish === null || newParish === undefined || newParish === "") {
-            return;
-        }
-
-        await parishChange(newParish);
-    }
-)
-
-watch (
-    division, async (newDivision, oldDivision) => {
-
-        // console.log("Division changed:", newDivision);
-        // console.log("Division value:", division.value, "type:", typeof division.value);
-        // console.log("Branch value:", branch.value, "type:", typeof branch.value);
-
-        if (newDivision === null || newDivision === undefined || newDivision === "") {
-            return;
-        }
-
-        await divisionChange(newDivision);
-    }
-)
 
 
 
@@ -1438,6 +1304,7 @@ function populateFields(deviceData) {
     parish.value = deviceData.parish_id || null;
     location_type.value = deviceData.ltype_id || null;
     location.value = deviceData.location_id || null;
+    unit.value = deviceData.unit_id || null;
     division.value = deviceData.division_id || null;
     branch.value = deviceData.branch_id || null;
     workbench.value = deviceData.workbench_id || null;
@@ -1489,11 +1356,6 @@ function populateFields(deviceData) {
     monitor_type.value = monitor_types.value.find(
         item => item.monitor_type_description === deviceData.monitor_type
     )?.monitor_type_id ?? null;
-
-    // Monitor Function
-    monitor_function.value = monitor_functions.value.find(
-        item => item.monitor_function_description === deviceData.monitor_function
-    )?.monitor_function_id ?? null;
 
     // Operating System
     operating_system.value = operating_systems.value.find(
@@ -1653,7 +1515,6 @@ async function updateDevice() {
         device_name: device_name.value,
         size: size.value,
         monitor_type_id: monitor_type.value,
-        monitor_function_id: monitor_function.value,
 
         bag_exists: Boolean(bag_exists.value),
     
@@ -1680,6 +1541,7 @@ async function updateDevice() {
         parish_id: parish.value,
         ltype_id: location_type.value,
         location_id: location.value,
+        unit_id: unit.value,
         division_id: division.value,
         branch_id: branch.value,
     }
