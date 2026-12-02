@@ -609,6 +609,16 @@
         
     </SectionTemplate>
 
+    <!-- THIS IS THE DEVICE ATTACHMENTS SECTION -->
+    <SectionTemplate
+        v-if="deviceData?.devices_id"
+        templateName="Device Attachments"
+    >
+        <DeviceFileViewer
+            :devices-id="Number(deviceData.devices_id)"
+        />
+    </SectionTemplate>
+
 
     <SectionTemplate v-if="items.length > 0" template-name="Workbench Items">
         <div class="relative overflow-x-auto">
@@ -718,12 +728,16 @@
 
             </div>
 
+            
+
             <div class="flex justify-between">
                 <AddItemButton button-name="Remove" @click="removeFromWorkbench()"/>
                 <AddItemButton button-name="Add" @click="addToWorkbench()"/>
             </div>
         </div>
     </SectionTemplate>
+
+
 
 
     
@@ -739,6 +753,7 @@ import {useBaseURLComposable} from '@/composable/useUrlcomposable'
 import AddItemButton from '@/components/AddItemButton.vue';
 import TextField from '@/components/Fields/TextField.vue';
 import TextLabel from '@/components/Fields/TextLabel.vue';
+import DeviceFileViewer from '@/components/DeviceFileViewer.vue';
 
 import { option_field_class } from '@/utils/descriptions';
 
@@ -798,6 +813,7 @@ async function getDeviceDetails() {
         console.log(response.data)
 
         deviceData.value = response.data
+        console.log("Device ID:", deviceData.value.devices_id);
         
     } catch (error) {
         if (error.response?.status === 401) {

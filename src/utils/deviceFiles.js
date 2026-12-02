@@ -52,3 +52,44 @@ export async function uploadDeviceFiles(devices_id, files) {
     }
 
 }
+
+export async function getDeviceFiles(devices_id) {
+
+    const token = localStorage.getItem('token');
+
+    const response = await axios.get(
+        `${useBaseURLComposable()}get-device-files/`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            params: {
+                devices_id: devices_id
+            }
+        }
+    );
+
+    return response.data;
+
+}
+
+export async function getDeviceFile(file_id) {
+
+    const token = localStorage.getItem('token');
+
+    const response = await axios.get(
+        `${useBaseURLComposable()}get-device-file/`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            params: {
+                file_id: file_id
+            },
+            responseType: 'blob'
+        }
+    );
+
+    return URL.createObjectURL(response.data);
+
+}
