@@ -18,6 +18,7 @@ import Settings from '@/views/SettingsPage.vue'
 import Report from '@/views/ReportPage.vue'
 import ViewItem from '@/views/ViewItemPage.vue'
 import ViewClientDevices from '@/views/ViewClientDevicesPage.vue'
+import ViewClientInformation from '@/views/ViewClientInformationPage.vue'
 import UpdateItem from '@/views/UpdateItemPage.vue'
 import { tryOnBeforeUnmount } from '@vueuse/core'
 import { categories } from '@vueuse/core/metadata.mjs'
@@ -106,6 +107,15 @@ const router = createRouter({
       component: ViewClientDevices,
       props: route => ({
         client_id: route.params.client_id,
+      }),
+      meta: { requiresAuth: true } // Protected
+    },
+    {
+      path: '/view-client-information/:id',
+      name: 'ViewClientInformation',
+      component: ViewClientInformation,
+      props: route => ({
+        email: route.params.id,
       }),
       meta: { requiresAuth: true } // Protected
     },

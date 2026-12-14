@@ -81,6 +81,11 @@
         
         <CommentField id="mouse_comment" labelFor="mouse_comment" fieldName="Comment: " v-model="mouse_comment"/>
         
+        <DeviceAttachments
+            prefix="mouse"
+            v-model="selectedFiles"
+            :disabled="submittingDevice"
+        />
         <!-- <div class="mt-8 grid grid-cols-2 gap-x-6">
             <div class="flex flex-row-reverse mb-6 group">
                 <select id="mouse_workbench" :class="[option_field_class]" class="bg-white" v-model.number="mouse_workbench">
@@ -120,6 +125,10 @@ import AddTemplate from '../SectionTemplate.vue';
 import LocationOptions from './LocationOptions.vue';
 import CommentField from '../Fields/CommentField.vue';
 
+import DeviceAttachments from './DeviceAttachments.vue';
+
+import { uploadDeviceFiles } from '@/utils/deviceFiles';
+
 const workbenches = ref([])
 const branches = ref([])
 const statuses = ref([])
@@ -128,6 +137,9 @@ const divisions = ref([])
 const locations = ref([])
 const parishes = ref([])
 const locationTypes = ref([])
+const selectedFiles = ref([]);
+
+const submittingDevice = ref(false);
 
 onMounted(async () => {
   try {
@@ -199,10 +211,19 @@ const {
 
 
 function resetMouseForm() {
+
+    if (submittingDevice.value) return;
+
     Object.keys(mouseRefs).forEach(key => {
+
         mouseRefs[key].value = null;
+
         localStorage.removeItem(`${key}_val`);
+
     });
+
+    selectedFiles.value = [];
+
 }
 
 function formatDate(value) {
@@ -213,6 +234,8 @@ function formatDate(value) {
 
 
 async function addMouse() {
+    if (submittingDevice.value) return;
+
     const mouse = {
         category: "Mouse",
         division_id: mouse_division.value,
@@ -249,24 +272,86 @@ async function addMouse() {
     if (mouse.delivery_date > mouse.deployment_date) {
         alert("Delivery Date must be earlier than Deployment Date")
     } else {
+
+        submittingDevice.value = true;
+
+        let createdDeviceId = null;
+
         try {
+
             const token = localStorage.getItem('token');
-            const response = await axios.post(`${useBaseURLComposable()}add-mouse-keyboard/`, mouse, {
-                headers: {
-                    Authorization: `Bearer ${token}`
+
+            // STEP 1: CREATE THE MOUSE
+            const response = await axios.post(
+                `${useBaseURLComposable()}add-mouse-keyboard/`,
+                mouse,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
-            });
-            
-            alert(response.data.message)
-            console.log("Item has been added successfully")
+            );
+
+            createdDeviceId = response.data.devices_id;
+
+            // STEP 2: UPLOAD ATTACHMENTS
+            if (selectedFiles.value.length > 0) {
+
+                if (!createdDeviceId) {
+
+                    throw new Error(
+                        "The backend did not return the device ID."
+                    );
+
+                }
+
+                await uploadDeviceFiles(
+                    createdDeviceId,
+                    selectedFiles.value
+                );
+
+            }
+
+            // STEP 3: DISPLAY SUCCESS MESSAGE
+            alert(response.data.message);
+
+            console.log("Item has been added successfully");
+
+            selectedFiles.value = [];
 
         } catch (error) {
+
             const errorData = error.response?.data?.detail;
 
-            console.error("Technical Error:", errorData?.error);
+            console.error(
+                "Technical Error:",
+                errorData || error.message
+            );
 
-            alert(errorData?.message || "Failed to add Mouse/Keyboard");
+            if (createdDeviceId !== null) {
+
+                alert(
+                    "The mouse was added successfully, " +
+                    "but the attachments could not be uploaded. " +
+                    "Do not add the mouse again."
+                );
+
+            } else {
+
+                alert(
+                    errorData?.message ||
+                    (typeof errorData === 'string' ? errorData : null) ||
+                    "Failed to add mouse"
+                );
+
+            }
+
+        } finally {
+
+            submittingDevice.value = false;
+
         }
+
     }
 }
 

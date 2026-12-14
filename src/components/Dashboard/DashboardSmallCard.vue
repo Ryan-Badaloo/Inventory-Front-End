@@ -5,7 +5,7 @@
         <span class="pl-2 material-icons !text-7xl text-gry-500"> {{ icon }} </span>
     </div>
     
-    <h1 class="mt-3 font-bold text-5xl text-center text-blue-500">{{ value }}</h1>
+    <h1 class="mb-5 mt-auto font-bold text-5xl text-center text-blue-500">{{ value }}</h1>
 </div>
 </template>
 
@@ -13,6 +13,9 @@
 defineProps({
 title: String,
 icon: String,
-value: String,
+value: {
+    type: [Number, String],
+    default: 0
+},
 });
 </script>

@@ -92,7 +92,7 @@
                 :class="[option_field_class]"
                 class="bg-white"
                 v-model.number="division"
-                :required="required"
+                
             >
                 <option :value="null" class="text-blue-100"></option>
 
@@ -109,7 +109,7 @@
             <TextLabel
                 :labelFor="`${prefix}_division`"
                 fieldName="Division"
-                :required="required"
+                
             />
         </div>
 
@@ -147,7 +147,7 @@
                 :class="[option_field_class]"
                 class="bg-white"
                 v-model.number="branch"
-                :required="required"
+                
             >
                 <option :value="null" class="text-blue-100"></option>
 
@@ -164,7 +164,7 @@
             <TextLabel
                 :labelFor="`${prefix}_branch`"
                 fieldName="Branch"
-                :required="required"
+                
             />
         </div>
 

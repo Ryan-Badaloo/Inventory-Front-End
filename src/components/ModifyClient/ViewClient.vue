@@ -7,7 +7,7 @@
 
 
             <div v-if="clients.length > 0" class="w-full min-w-0 max-w-full">
-                <div class="w-full max-w-full overflow-x-auto">
+                <div class="w-full max-w-full">
                     <table class="w-full min-w-max text-sm text-left rtl:text-right text-gray-500">
                         <thead class="text-xs text-gray-700 uppercase bg-gray-50">
                             <tr>
@@ -26,37 +26,12 @@
                                 <th scope="col" class="px-6 py-3">
                                     Position
                                 </th>
-                                <th scope="col" class="px-6 py-3">
-                                    Parish
-                                </th>
-                                <th scope="col" class="px-6 py-3">
-                                    Location
-                                </th>
-                                <th scope="col" class="px-6 py-3">
-                                    Location Type
-                                </th>
-                                <th scope="col" class="px-6 py-3">
-                                    Division
-                                </th>
-                                <th scope="col" class="px-6 py-3">
-                                    Branch
-                                </th>
-                                <th scope="col" class="px-6 py-3">
-                                    Unit
-                                </th>
-                                <th scope="col" class="px-6 py-3">
-                                    Date Created
-                                </th>
-                                <th scope="col" class="px-6 py-3">
-                                    Added By
-                                </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr
                                 v-for="client in paginatedItems"
                                 :key="client.client_id"
-                                @dblclick="viewClientDevices(client.client_id)"
                                 :class="[
                                     'border-b border-gray-200 cursor-pointer transition-colors duration-150',
                                     selectedRows.has(client.client_id)
@@ -79,34 +54,26 @@
                                 <td class="px-6 py-4">
                                     {{ client.position }}
                                 </td>
-                                <td class="px-6 py-4">
-                                    {{ client.parish_name }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    {{ client.location_name }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    {{ client.ltype_name }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    {{ client.division_name }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    {{ client.branch_name }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    {{ client.unit_name }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    {{ client.date_created }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    {{ client.added_by }}
-                                </td>
-                                <td class="px-6 py-4 inline-block align-middle">
+                                
+                                <td class="px-6 py-4 inline-block align-middle w-[8vw] break-words whitespace-normal">
+                                    <!-- @click="openConfirmModal(item.Serial_Number, item.Brand, item.Model, item.Inventory_Number, item.System_Status)" -->
+                                    <div class="grid grid-cols-2 gap-2 place-items-center">
+                                        <button @click="viewClientDetails(client.client_id)" class="material-icons !text-3xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
+                                        search
+                                        </button>
+
+                                        <button @click="viewClientDevices(client.client_id)" class="material-icons !text-3xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
+                                        devices_other
+                                        </button>
+
+                                        <button @click="openUpdateSection(item.serial_number, item.category)" class="material-icons !text-3xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
+                                        construction
+                                        </button>
+
                                         <button @click="openUnassignModal(client.client_id)" class="material-icons !text-4xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
                                         person_remove
                                         </button>
+                                    </div>
                                 </td>
                             </tr>
 
@@ -346,6 +313,17 @@ function openDeviceDetails(serial_number, category) {
         },
         query: {
             category: category
+        }
+    });
+}
+
+// THIS IS THE CLIENT DETAILS SECTION /////////////////////////////////////////////////////////////////
+function viewClientDetails(id) {
+    console.log(id)
+    router.push({
+        name: 'ViewClientInformation',
+        params: {
+            id: id
         }
     });
 }

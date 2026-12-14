@@ -228,6 +228,13 @@
 
         <CommentField id="server_comment" labelFor="server_comment" fieldName="Comment: " v-model="server_comment"/>
         
+
+        <DeviceAttachments
+            prefix="server"
+            v-model="selectedFiles"
+            :disabled="submittingDevice"
+        />
+
         <!-- <div class="mt-8 grid grid-cols-2 gap-x-6">
             <div class="flex flex-row-reverse mb-6 group">
                 <select id="server_workbench" :class="[option_field_class]" class="bg-white" v-model.number="server_workbench">
@@ -265,6 +272,9 @@ import TextLabel from '@/components/Fields/TextLabel.vue';
 import AddTemplate from '../SectionTemplate.vue';
 import LocationOptions from './LocationOptions.vue';
 import CommentField from '../Fields/CommentField.vue';
+import DeviceAttachments from './DeviceAttachments.vue';
+
+import { uploadDeviceFiles } from '@/utils/deviceFiles';
 
 const processor_types = ref([])
 const microsoft_office_versions = ref([])
@@ -281,6 +291,8 @@ const divisions = ref([])
 const locations = ref([])
 const parishes = ref([])
 const locationTypes = ref([])
+const selectedFiles = ref([]);
+const submittingDevice = ref(false);
 
 onMounted(async () => {
   try {
@@ -387,10 +399,19 @@ const {
 
 
 function resetServerForm() {
+
+    if (submittingDevice.value) return;
+
     Object.keys(serverRefs).forEach(key => {
+
         serverRefs[key].value = null;
+
         localStorage.removeItem(`${key}_val`);
+
     });
+
+    selectedFiles.value = [];
+
 }
 
 function formatDate(value) {
@@ -401,6 +422,8 @@ function formatDate(value) {
 
 async function addServer() {
     console.log("Started the function")
+    if (submittingDevice.value) return;
+
     const server = {
         category: "Server",
         brand: server_brand.value,
@@ -461,24 +484,85 @@ async function addServer() {
     } else if (server.warranty_start_date > server.warranty_end_date) {
         alert("Warranty Start Date must be earlier than Warranty End Date")
     } else {
-        try {
-            const token = localStorage.getItem('token');
-            const response = await axios.post(`${useBaseURLComposable()}add-server/`, server, {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            });
 
-            alert(response.data.message)
-            console.log("Item has been added successfully")
+        submittingDevice.value = true;
+
+        let createdDeviceId = null;
+
+        try {
+
+            const token = localStorage.getItem('token');
+
+            // STEP 1: CREATE THE SERVER
+            const response = await axios.post(
+                `${useBaseURLComposable()}add-server/`,
+                server,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            createdDeviceId = response.data.devices_id;
+
+            // STEP 2: UPLOAD ATTACHMENTS
+            if (selectedFiles.value.length > 0) {
+
+                if (!createdDeviceId) {
+
+                    throw new Error(
+                        "The backend did not return the device ID."
+                    );
+
+                }
+
+                await uploadDeviceFiles(
+                    createdDeviceId,
+                    selectedFiles.value
+                );
+
+            }
+
+            alert(response.data.message);
+
+            console.log("Item has been added successfully");
+
+            selectedFiles.value = [];
 
         } catch (error) {
+
             const errorData = error.response?.data?.detail;
 
-            console.error("Technical Error:", errorData?.error);
+            console.error(
+                "Technical Error:",
+                errorData || error.message
+            );
 
-            alert(errorData?.message || "Failed to add Server");
+            if (createdDeviceId !== null) {
+
+                alert(
+                    "The server was added successfully, " +
+                    "but the attachments could not be uploaded. " +
+                    "Do not add the server again."
+                );
+
+            } else {
+
+                alert(
+                    errorData?.message ||
+                    (typeof errorData === 'string' ? errorData : null) ||
+                    "Failed to add Server"
+                );
+
+            }
+
+        } finally {
+
+            submittingDevice.value = false;
+
         }
+
     }
     
 }

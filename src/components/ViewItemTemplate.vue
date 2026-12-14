@@ -1,117 +1,120 @@
 <template>
 <div>
-    <SectionTemplate :templateName="deviceData?.serial_number || 'View Item'">
+    <div class="space-y-5 p-2">
         <!-- THIS IS THE DEVICE SECTION -->
-        <div class="">
-            <div v-if="deviceData" class="grid grid-cols-2 gap-x-6 gap-y-2">
-                <div class="flex">
-                    <h1 class="show_detail_head">Category: </h1>
-                    <h1 class="show_detail_body">{{ deviceData.category ?? '' }}</h1>
+        <div class="space-y-4">
+            <div v-if="deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">Device Identification</h2>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Category</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.category ?? '—' }}</p>
                 </div>
-
-                <div class="flex">
-                    <h1 class="show_detail_head">Brand:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.brand ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Brand</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.brand ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Model:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.model ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Model</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.model ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Serial Number:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.serial_number ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Serial Number</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.serial_number ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Inventory Number:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.inventory_number ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Inventory Number</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.inventory_number ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Delivery Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.delivery_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Status</p>
+                    <p class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{{ deviceData.status_description ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Deployment Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.deployment_date ?? '' }}</h1>
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">Location Information</h2>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Parish</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.parish_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Status:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.status_description ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Location Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.ltype_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Parish:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.parish_name ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Location</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.location_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Location Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.ltype_name ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Division</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.division_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Location:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.location_name ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Branch</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.branch_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Division:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.division_name ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Client Name</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.client_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Branch:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.branch_name ?? '' }}</h1>
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">Asset Tracking</h2>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Supplier Name</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.supplier_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Client Name:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.client_name ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Device Cost</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.device_cost ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Added By:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.added_by ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Delivery Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.delivery_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Last Updated By:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.last_updated_by ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Deployment Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.deployment_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Repaired Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.repaired_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Deployed By</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.deployed_by ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">BOS Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bos_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Repaired Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.repaired_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">BOS By:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bos_by ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Return Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.return_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Return Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.return_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">BOS Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bos_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Deployed By:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.deployed_by ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">BOS By</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bos_by ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Supplier Name:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.supplier_name ?? '' }}</h1>
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">Quality Assurance</h2>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Added By</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.added_by ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Device Cost:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.device_cost ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Last Updated By</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.last_updated_by ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Workbench:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.workbench_name ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Workbench</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.workbench_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Verification:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.verification ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Workbench</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.workbench_id ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Verified By:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.verified_by ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Verification</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.verification ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Workbench:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.workbench_id ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Verified By</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.verified_by ?? '—' }}</p>
                 </div>
             </div>
 
@@ -119,66 +122,67 @@
 
         <!-- THIS IS THE LAPTOP SECTION -->
         <div class="pt-2">
-            <div v-if="deviceCategory === 'Laptop' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-                <div class="flex">
-                    <h1 class="show_detail_head">CPU Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.cpu_type ?? '' }}</h1>
+            <div v-if="deviceCategory === 'Laptop' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">CPU Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.cpu_type ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Hard Disk Capacity:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.hard_disk_capacity ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Hard Disk Capacity</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.hard_disk_capacity ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Memory Capacity:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.memory_capacity ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Memory Capacity</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.memory_capacity ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Processor Speed:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.processor_speed ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Processor Speed</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.processor_speed ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Processor Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.processor_type ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Processor Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.processor_type ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Computer Name:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.computer_name ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Computer Name</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.computer_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Mac Address:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.mac_address ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Mac Address</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.mac_address ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Operating System:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.operating_system ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Operating System</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.operating_system ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Microsoft Office Version:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.microsoft_office_version ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Microsoft Office Version</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.microsoft_office_version ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Antivirus:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.antivirus ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Antivirus</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.antivirus ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Pdf:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.pdf_reader ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Pdf</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.pdf_reader ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Warranty Start Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.warranty_start_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Warranty Start Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_start_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Warranty End Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.warranty_end_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Warranty End Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_end_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Manufactured Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.manufactured_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Manufactured Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.manufactured_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Memory Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.memory_type }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Memory Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.memory_type }}</p>
                 </div>
 
             </div>
@@ -186,70 +190,71 @@
         </div>
 
         <!-- THIS IS THE DESKTOP SECTION -->
-        <div v-if="deviceCategory === 'Desktop' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">CPU Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.cpu_type ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Desktop' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">CPU Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.cpu_type ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Hard Disk Capacity:</h1>
-                <h1 class="show_detail_body">{{ deviceData.hard_disk_capacity ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Hard Disk Capacity</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.hard_disk_capacity ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Memory Capacity:</h1>
-                <h1 class="show_detail_body">{{ deviceData.memory_capacity ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Memory Capacity</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.memory_capacity ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Processor Speed:</h1>
-                <h1 class="show_detail_body">{{ deviceData.processor_speed ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Processor Speed</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.processor_speed ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Processor Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.processor_type ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Processor Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.processor_type ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Computer Name:</h1>
-                <h1 class="show_detail_body">{{ deviceData.computer_name ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Computer Name</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.computer_name ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Mac Address:</h1>
-                <h1 class="show_detail_body">{{ deviceData.mac_address ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Mac Address</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.mac_address ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Operating System:</h1>
-                <h1 class="show_detail_body">{{ deviceData.operating_system ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Operating System</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.operating_system ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Microsoft Office Version:</h1>
-                <h1 class="show_detail_body">{{ deviceData.microsoft_office_version ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Microsoft Office Version</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.microsoft_office_version ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Antivirus:</h1>
-                <h1 class="show_detail_body">{{ deviceData.antivirus ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Antivirus</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.antivirus ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Pdf:</h1>
-                <h1 class="show_detail_body">{{ deviceData.pdf_reader ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Pdf</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.pdf_reader ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Warranty Start Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.warranty_start_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Warranty Start Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_start_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Warranty End Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.warranty_end_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Warranty End Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_end_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Manufactured Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.manufactured_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Manufactured Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.manufactured_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Memory Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.memory_type ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Memory Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.memory_type ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Form Factor:</h1>
-                <h1 class="show_detail_body">{{ deviceData.form_factor ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Form Factor</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.form_factor ?? '—' }}</p>
             </div>
 
         </div>
@@ -258,74 +263,75 @@
 
         <!-- THIS IS THE SERVER SECTION -->
         <div class="pt-2">
-            <div v-if="deviceCategory === 'Server' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-                <div class="flex">
-                    <h1 class="show_detail_head">CPU Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.cpu_type ?? '' }}</h1>
+            <div v-if="deviceCategory === 'Server' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">CPU Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.cpu_type ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Hard Disk Capacity:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.hard_disk_capacity ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Hard Disk Capacity</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.hard_disk_capacity ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Memory Capacity:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.memory_capacity ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Memory Capacity</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.memory_capacity ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Processor Speed:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.processor_speed ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Processor Speed</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.processor_speed ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Processor Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.processor_type ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Processor Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.processor_type ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Computer Name:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.computer_name ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Computer Name</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.computer_name ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Mac Address:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.mac_address ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Mac Address</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.mac_address ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Operating System:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.operating_system ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Operating System</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.operating_system ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Microsoft Office Version:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.microsoft_office_version ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Microsoft Office Version</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.microsoft_office_version ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Antivirus:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.antivirus ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Antivirus</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.antivirus ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Pdf:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.pdf_reader ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Pdf</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.pdf_reader ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Warranty Start Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.warranty_start_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Warranty Start Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_start_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Warranty End Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.warranty_end_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Warranty End Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_end_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Manufactured Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.manufactured_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Manufactured Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.manufactured_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Memory Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.memory_type ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Memory Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.memory_type ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Form Factor:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.form_factor ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Form Factor</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.form_factor ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Raid Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.raid_type ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Raid Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.raid_type ?? '—' }}</p>
                 </div>
 
             </div>
@@ -335,107 +341,106 @@
 
 
         <!-- THIS IS THE TABLET SECTION -->
-        <div v-if="deviceCategory === 'Tablet' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">IMEI Number:</h1>
-                <h1 class="show_detail_body">{{ deviceData.imei_number ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Tablet' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">IMEI Number</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.imei_number ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Operating System:</h1>
-                <h1 class="show_detail_body">{{ deviceData.operating_system ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Operating System</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.operating_system ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Version:</h1>
-                <h1 class="show_detail_body">{{ deviceData.version ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Version</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.version ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Hard Disk Capacity:</h1>
-                <h1 class="show_detail_body">{{ deviceData.hard_disk_capacity ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Hard Disk Capacity</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.hard_disk_capacity ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Memory Capacity:</h1>
-                <h1 class="show_detail_body">{{ deviceData.memory_capacity ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Memory Capacity</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.memory_capacity ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Warranty Start Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.warranty_start_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Warranty Start Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_start_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Warranty End Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.warranty_end_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Warranty End Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_end_date ?? '—' }}</p>
             </div>
         </div>
 
         <div v-if="deviceCategory === 'Tablet' && deviceData && deviceData.bag_exists == true" class="mt-6">
-            <div class="flex">
-                <h1 class="text-3xl font-bold">Bag Information</h1>
-            </div>
-            <div class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-                <div class="flex">
-                    <h1 class="show_detail_head">Brand:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bag_brand ?? '' }}</h1>
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">Bag Information</h2>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Brand</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bag_brand ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Model:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bag_model ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Model</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bag_model ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Ministry Number:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bag_ministry_number ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Ministry Number</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bag_ministry_number ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Delivery Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bag_delivery_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Delivery Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bag_delivery_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Assignment Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bag_assignment_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Assignment Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bag_assignment_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">BOS Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bag_bos_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">BOS Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bag_bos_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Bag Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bag_type ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Bag Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bag_type ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Bag Fabric Type:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.bag_fabric_type ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Bag Fabric Type</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.bag_fabric_type ?? '—' }}</p>
                 </div>
             </div>
         </div>
 
         <div v-if="deviceCategory === 'Tablet' && deviceData  && deviceData.adapter_exists == true" class="mt-6">
-            <h1 class="text-3xl font-bold">Adapter Information</h1>
-            <div class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-                <div class="flex">
-                    <h1 class="show_detail_head">Serial Number:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.adapter_serial_number ?? '' }}</h1>
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">Adapter Information</h2>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Serial Number</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.adapter_serial_number ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Brand:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.adapter_brand ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Brand</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.adapter_brand ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Model:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.adapter_model ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Model</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.adapter_model ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Ministry Number:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.adapter_ministry_number ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Ministry Number</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.adapter_ministry_number ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Delivery Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.adapter_delivery_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Delivery Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.adapter_delivery_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">Assignment Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.adapter_assignment_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">Assignment Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.adapter_assignment_date ?? '—' }}</p>
                 </div>
-                <div class="flex">
-                    <h1 class="show_detail_head">BOS Date:</h1>
-                    <h1 class="show_detail_body">{{ deviceData.adapter_bos_date ?? '' }}</h1>
+                <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                    <p class="text-sm font-medium text-slate-500">BOS Date</p>
+                    <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.adapter_bos_date ?? '—' }}</p>
                 </div>
             </div>
         </div>
@@ -443,171 +448,182 @@
 
 
         <!-- THIS IS THE MOUSE KEYBOARD SECTION -->
-        <div v-if="(deviceCategory === 'Mouse' || deviceCategory === 'Keyboard') && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Connection Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.connection_type ?? '' }}</h1>
+        <div v-if="(deviceCategory === 'Mouse' || deviceCategory === 'Keyboard') && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Connection Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.connection_type ?? '—' }}</p>
             </div>
                 
         </div>
 
         <!-- THIS IS THE SCANNER SECTION -->
-        <div v-if="deviceCategory === 'Scanner' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Connection Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.connection_type ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Scanner' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Connection Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.connection_type ?? '—' }}</p>
             </div>
                 
         </div>
 
         <!-- THIS IS THE SURGE PROTECTOR SECTION -->
-        <div v-if="deviceCategory === 'Surge Protector' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Number Of Outlets:</h1>
-                <h1 class="show_detail_body">{{ deviceData.number_of_outlets ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Surge Protector' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Number Of Outlets</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.number_of_outlets ?? '—' }}</p>
             </div>
                 
         </div>
 
         <!-- THIS IS THE UPS SECTION -->
-            <div v-if="deviceCategory === 'UPS' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Number Of Outlets:</h1>
-                <h1 class="show_detail_body">{{ deviceData.number_of_outlets ?? '' }}</h1>
+            <div v-if="deviceCategory === 'UPS' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Number Of Outlets</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.number_of_outlets ?? '—' }}</p>
             </div>
         </div>
 
         <!-- THIS IS THE SPEAKER SECTION -->
-        <div v-if="deviceCategory === 'Speaker' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Number Of Speakers:</h1>
-                <h1 class="show_detail_body">{{ deviceData.number_of_speakers ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Speaker' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Number Of Speakers</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.number_of_speakers ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Speaker Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.speaker_type ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Speaker Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.speaker_type ?? '—' }}</p>
             </div>
                 
         </div>
 
         <!-- THIS IS THE OTHER EQUIPMENT SECTION -->
-        <div v-if="deviceCategory === 'Other Equipment' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Equipment type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.equipment_type ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Other Equipment' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Equipment type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.equipment_type ?? '—' }}</p>
             </div>
                 
         </div>
 
         <!-- THIS IS THE PRINTER SECTION -->
-        <div v-if="deviceCategory === 'Printer' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">IP Address ID:</h1>
-                <h1 class="show_detail_body">{{ deviceData.ip_address ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Printer' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">IP Address ID</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.ip_address ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Feature ID:</h1>
-                <h1 class="show_detail_body">{{ deviceData.feature ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Feature ID</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.feature ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Connection Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.connection_type ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Connection Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.connection_type ?? '—' }}</p>
             </div>
         </div>
 
         <!-- THIS IS THE CRAV SECTION -->
-        <div v-if="deviceCategory === 'CRAV' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Name:</h1>
-                <h1 class="show_detail_body">{{ deviceData.name ?? '' }}</h1>
+        <div v-if="deviceCategory === 'CRAV' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Name</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.name ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">IP Address ID:</h1>
-                <h1 class="show_detail_body">{{ deviceData.ip_address ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">IP Address ID</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.ip_address ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Mac Address:</h1>
-                <h1 class="show_detail_body">{{ deviceData.mac_address ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Mac Address</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.mac_address ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Meeting Room:</h1>
-                <h1 class="show_detail_body">{{ deviceData.meeting_room ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Meeting Room</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.meeting_room ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Equipment Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.equipment_type ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Equipment Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.equipment_type ?? '—' }}</p>
             </div>
                 
         </div>
 
         <!-- THIS IS THE NETWORK SWITCH SECTION -->
-        <div v-if="deviceCategory === 'Network Switch' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Warranty Start Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.warranty_start_date ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Network Switch' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Warranty Start Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_start_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Warranty End Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.warranty_end_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Warranty End Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_end_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Mac Address:</h1>
-                <h1 class="show_detail_body">{{ deviceData.mac_address ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Mac Address</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.mac_address ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Device Size:</h1>
-                <h1 class="show_detail_body">{{ deviceData.device_size ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Device Size</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.device_size ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Firmware Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.firmware_type ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Firmware Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.firmware_type ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Firmware Version:</h1>
-                <h1 class="show_detail_body">{{ deviceData.firmware_version ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Firmware Version</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.firmware_version ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Device Name:</h1>
-                <h1 class="show_detail_body">{{ deviceData.device_name ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Device Name</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.device_name ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Manufactured Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.manufactured_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Manufactured Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.manufactured_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Physical Location:</h1>
-                <h1 class="show_detail_body">{{ deviceData.physical_location ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Physical Location</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.physical_location ?? '—' }}</p>
             </div>
                 
         </div>
 
         <!-- THIS IS THE MONITOR SECTION -->
-        <div v-if="deviceCategory === 'Monitor' && deviceData" class="pt-2 grid grid-cols-2 gap-x-6 gap-y-2">
-            <div class="flex">
-                <h1 class="show_detail_head">Warranty Start Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.warranty_start_date ?? '' }}</h1>
+        <div v-if="deviceCategory === 'Monitor' && deviceData" class="grid grid-cols-1 xl:grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200">
+                <h2 class="col-span-full bg-slate-800 px-5 py-3 text-sm font-semibold tracking-wide text-white">{{ deviceCategory }} Specifications</h2>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Warranty Start Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_start_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Warranty End Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.warranty_end_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Warranty End Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.warranty_end_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Manufactured Date:</h1>
-                <h1 class="show_detail_body">{{ deviceData.manufactured_date ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Manufactured Date</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.manufactured_date ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Monitor Size:</h1>
-                <h1 class="show_detail_body">{{ deviceData.monitor_size ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Monitor Size</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.monitor_size ?? '—' }}</p>
             </div>
-            <div class="flex">
-                <h1 class="show_detail_head">Monitor Type:</h1>
-                <h1 class="show_detail_body">{{ deviceData.monitor_type ?? '' }}</h1>
+            <div class="grid min-w-0 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-1 sm:gap-4 bg-white px-5 py-3 hover:bg-slate-50">
+                <p class="text-sm font-medium text-slate-500">Monitor Type</p>
+                <p class="min-w-0 text-sm font-medium text-slate-900 break-words">{{ deviceData.monitor_type ?? '—' }}</p>
             </div>
         </div>
 
         
         
-    </SectionTemplate>
+    </div>
+    
 
     <!-- THIS IS THE DEVICE ATTACHMENTS SECTION -->
     <SectionTemplate

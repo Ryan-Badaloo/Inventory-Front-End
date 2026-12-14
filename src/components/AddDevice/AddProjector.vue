@@ -87,6 +87,11 @@
         
         <CommentField id="projector_comment" labelFor="projector_comment" fieldName="Comment: " v-model="projector_comment"/>
         
+        <DeviceAttachments
+            prefix="projector"
+            v-model="selectedFiles"
+            :disabled="submittingDevice"
+        />
         <!-- <div class="mt-8 grid grid-cols-2 gap-x-6">
             <div class="flex flex-row-reverse mb-6 group">
                 <select id="projector_workbench" :class="[option_field_class]" class="bg-white" v-model.number="projector_workbench">
@@ -124,6 +129,9 @@ import TextLabel from '@/components/Fields/TextLabel.vue';
 import AddTemplate from '../SectionTemplate.vue';
 import LocationOptions from './LocationOptions.vue';
 import CommentField from '../Fields/CommentField.vue';
+import DeviceAttachments from './DeviceAttachments.vue';
+
+import { uploadDeviceFiles } from '@/utils/deviceFiles';
 
 const workbenches = ref([])
 const branches = ref([])
@@ -132,6 +140,9 @@ const divisions = ref([])
 const locations = ref([])
 const parishes = ref([])
 const locationTypes = ref([])
+const selectedFiles = ref([]);
+
+const submittingDevice = ref(false);
 
 onMounted(async () => {
   try {
@@ -198,10 +209,19 @@ const {
 
 
 function resetProjectorForm() {
-  Object.keys(projectorRefs).forEach(key => {
-    projectorRefs[key].value = null;
-    localStorage.removeItem(`${key}_val`);
-  });
+
+    if (submittingDevice.value) return;
+
+    Object.keys(projectorRefs).forEach(key => {
+
+        projectorRefs[key].value = null;
+
+        localStorage.removeItem(`${key}_val`);
+
+    });
+
+    selectedFiles.value = [];
+
 }
 
 function formatDate(value) {
@@ -212,6 +232,7 @@ function formatDate(value) {
 
 
 async function addProjector() {
+    if (submittingDevice.value) return;
     const projector = {
         category: "Projector",
         division_id: projector_division.value,
@@ -245,24 +266,86 @@ async function addProjector() {
     if (projector.delivery_date > projector.deployment_date) {
         alert("Deployment Date must be earlier than Delivery Date")
     } else {
+
+        submittingDevice.value = true;
+
+        let createdDeviceId = null;
+
         try {
+
             const token = localStorage.getItem('token');
-            const response = await axios.post(`${useBaseURLComposable()}add-projector/`, projector, {
-                headers: {
-                    Authorization: `Bearer ${token}`
+
+            // STEP 1: CREATE THE PROJECTOR
+            const response = await axios.post(
+                `${useBaseURLComposable()}add-projector/`,
+                projector,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
-            });
-            
-            alert(response.data.message)
-            console.log("Item has been added successfully")
+            );
+
+            createdDeviceId = response.data.devices_id;
+
+            // STEP 2: UPLOAD ATTACHMENTS
+            if (selectedFiles.value.length > 0) {
+
+                if (!createdDeviceId) {
+
+                    throw new Error(
+                        "The backend did not return the device ID."
+                    );
+
+                }
+
+                await uploadDeviceFiles(
+                    createdDeviceId,
+                    selectedFiles.value
+                );
+
+            }
+
+            // STEP 3: DISPLAY SUCCESS MESSAGE
+            alert(response.data.message);
+
+            console.log("Item has been added successfully");
+
+            selectedFiles.value = [];
 
         } catch (error) {
+
             const errorData = error.response?.data?.detail;
 
-            console.error("Technical Error:", errorData?.error);
+            console.error(
+                "Technical Error:",
+                errorData || error.message
+            );
 
-            alert(errorData?.message || "Failed to add Projector");
+            if (createdDeviceId !== null) {
+
+                alert(
+                    "The projector was added successfully, " +
+                    "but the attachments could not be uploaded. " +
+                    "Do not add the projector again."
+                );
+
+            } else {
+
+                alert(
+                    errorData?.message ||
+                    (typeof errorData === 'string' ? errorData : null) ||
+                    "Failed to add projector"
+                );
+
+            }
+
+        } finally {
+
+            submittingDevice.value = false;
+
         }
+
     }
 }
 

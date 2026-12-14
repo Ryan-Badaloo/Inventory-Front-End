@@ -90,6 +90,11 @@
 
         <CommentField id="other_equipment_comment" labelFor="other_equipment_comment" fieldName="Comment: " v-model="other_equipment_comment"/>
         
+        <DeviceAttachments
+            prefix="other_equipment"
+            v-model="selectedFiles"
+            :disabled="submittingDevice"
+        />
         <!-- <div class="mt-8 grid grid-cols-2 gap-x-6">
             <div class="flex flex-row-reverse mb-6 group">
                 <select id="other_equipment_workbench" :class="[option_field_class]" class="bg-white" v-model.number="other_equipment_workbench">
@@ -127,6 +132,9 @@ import TextLabel from '@/components/Fields/TextLabel.vue';
 import AddTemplate from '../SectionTemplate.vue';
 import LocationOptions from './LocationOptions.vue';
 import CommentField from '../Fields/CommentField.vue';
+import DeviceAttachments from './DeviceAttachments.vue';
+
+import { uploadDeviceFiles } from '@/utils/deviceFiles';
 
 const workbenches = ref([])
 const branches = ref([])
@@ -135,6 +143,9 @@ const divisions = ref([])
 const locations = ref([])
 const parishes = ref([])
 const locationTypes = ref([])
+const selectedFiles = ref([]);
+
+const submittingDevice = ref(false);
 
 onMounted(async () => {
   try {
@@ -203,10 +214,19 @@ const {
 
 
 function resetOtherEquipmentForm() {
-  Object.keys(otherEquipmentRefs).forEach(key => {
-    otherEquipmentRefs[key].value = null;
-    localStorage.removeItem(`${key}_val`);
-  });
+
+    if (submittingDevice.value) return;
+
+    Object.keys(otherEquipmentRefs).forEach(key => {
+
+        otherEquipmentRefs[key].value = null;
+
+        localStorage.removeItem(`${key}_val`);
+
+    });
+
+    selectedFiles.value = [];
+
 }
 
 function formatDate(value) {
@@ -250,24 +270,86 @@ async function addOtherEquipment() {
     if (other_equipment.delivery_date > other_equipment.deployment_date) {
         alert("Delivery Date must be earlier than Deployment Date")
     } else {
+
+        submittingDevice.value = true;
+
+        let createdDeviceId = null;
+
         try {
+
             const token = localStorage.getItem('token');
-            const response = await axios.post(`${useBaseURLComposable()}add-other-equipment/`, other_equipment, {
-                headers: {
-                    Authorization: `Bearer ${token}`
+
+            // STEP 1: CREATE THE LAPTOP
+            const response = await axios.post(
+                `${useBaseURLComposable()}add-other-equipment/`,
+                other_equipment,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
-            });
-            
-            alert(response.data.message)
-            console.log("Item has been added successfully")
+            );
+
+            createdDeviceId = response.data.devices_id;
+
+            // STEP 2: UPLOAD ATTACHMENTS
+            if (selectedFiles.value.length > 0) {
+
+                if (!createdDeviceId) {
+
+                    throw new Error(
+                        "The backend did not return the device ID."
+                    );
+
+                }
+
+                await uploadDeviceFiles(
+                    createdDeviceId,
+                    selectedFiles.value
+                );
+
+            }
+
+            // STEP 3: DISPLAY SUCCESS MESSAGE
+            alert(response.data.message);
+
+            console.log("Item has been added successfully");
+
+            selectedFiles.value = [];
 
         } catch (error) {
+
             const errorData = error.response?.data?.detail;
 
-            console.error("Technical Error:", errorData?.error);
+            console.error(
+                "Technical Error:",
+                errorData || error.message
+            );
 
-            alert(errorData?.message || "Failed to add Other Equipment");
+            if (createdDeviceId !== null) {
+
+                alert(
+                    "The other_equipment was added successfully, " +
+                    "but the attachments could not be uploaded. " +
+                    "Do not add the other_equipment again."
+                );
+
+            } else {
+
+                alert(
+                    errorData?.message ||
+                    (typeof errorData === 'string' ? errorData : null) ||
+                    "Failed to add other_equipment"
+                );
+
+            }
+
+        } finally {
+
+            submittingDevice.value = false;
+
         }
+
     }
 }
 

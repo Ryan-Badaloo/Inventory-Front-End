@@ -162,6 +162,12 @@
         
         <CommentField id="tablet_comment" labelFor="tablet_comment" fieldName="Comment: " v-model="tablet_comment"/>
 
+        <DeviceAttachments
+            prefix="tablet"
+            v-model="selectedFiles"
+            :disabled="submittingDevice"
+        />
+
         <!-- <div class="mt-8 grid grid-cols-2 gap-x-6">
             <div class="flex flex-row-reverse mb-6 group">
                 <select id="tablet_workbench" :class="[option_field_class]" class="bg-white" v-model.number="tablet_workbench">
@@ -341,6 +347,9 @@ import TextLabel from '@/components/Fields/TextLabel.vue';
 import AddTemplate from '../SectionTemplate.vue';
 import LocationOptions from './LocationOptions.vue';
 import CommentField from '../Fields/CommentField.vue';
+import DeviceAttachments from './DeviceAttachments.vue';
+
+import { uploadDeviceFiles } from '@/utils/deviceFiles';
 
 const hard_disk_capacities = ref([])
 const memory_capacities = ref([])
@@ -356,6 +365,9 @@ const bag_types = ref([])
 const fabric_types = ref([])
 const showBag = ref(false)
 const showAdapter = ref(false)
+const selectedFiles = ref([]);
+
+const submittingDevice = ref(false);
 
 onMounted(async () => {
   try {
@@ -473,10 +485,19 @@ tablet_adapter_bos_date,
 
 
 function resetTabletForm() {
-  Object.keys(tabletRefs).forEach(key => {
-    tabletRefs[key].value = null;
-    localStorage.removeItem(`${key}_val`);
-  });
+
+    if (submittingDevice.value) return;
+
+    Object.keys(tabletRefs).forEach(key => {
+
+        tabletRefs[key].value = null;
+
+        localStorage.removeItem(`${key}_val`);
+
+    });
+
+    selectedFiles.value = [];
+
 }
 
 function formatDate(value) {
@@ -486,6 +507,8 @@ function formatDate(value) {
 }
 
 async function addTablet() {
+    if (submittingDevice.value) return;
+
     const tablet = {
         category: "Tablet",
         division_id: tablet_division.value,
@@ -575,30 +598,93 @@ async function addTablet() {
     } else if (tablet.warranty_start_date > tablet.warranty_end_date) {
         alert("Warranty Start Date must be earlier than Warranty End Date")
     } else {
+
+        submittingDevice.value = true;
+
+        let createdDeviceId = null;
+        let deviceCreated = false;
+
         try {
+
             const token = localStorage.getItem('token');
-            const response = await axios.post(`${useBaseURLComposable()}add-tablet/`, 
-            {
-                tablet: tablet,
-                bag: bag,
-                adapter: adapter,
-            },
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
+
+            // STEP 1: CREATE THE TABLET
+            const response = await axios.post(
+                `${useBaseURLComposable()}add-tablet/`,
+                {
+                    tablet: tablet,
+                    bag: bag,
+                    adapter: adapter,
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
-            });
-            
-            alert(response.data.message)
-            console.log("Item has been added successfully")
+            );
+
+            deviceCreated = true;
+
+            createdDeviceId = response.data.devices_id;
+
+            // STEP 2: UPLOAD ATTACHMENTS
+            if (selectedFiles.value.length > 0) {
+
+                if (!createdDeviceId) {
+
+                    throw new Error(
+                        "The backend did not return the device ID."
+                    );
+
+                }
+
+                await uploadDeviceFiles(
+                    createdDeviceId,
+                    selectedFiles.value
+                );
+
+            }
+
+            // STEP 3: DISPLAY SUCCESS MESSAGE
+            alert(response.data.message);
+
+            console.log("Item has been added successfully");
+
+            selectedFiles.value = [];
 
         } catch (error) {
+
             const errorData = error.response?.data?.detail;
 
-            console.error("Technical Error:", errorData?.error);
+            console.error(
+                "Technical Error:",
+                errorData || error.message
+            );
 
-            alert(errorData?.message || "Failed to add Tablet");
+            if (deviceCreated) {
+
+                alert(
+                    "The tablet was added successfully, " +
+                    "but the attachments could not be uploaded. " +
+                    "Do not add the tablet again."
+                );
+
+            } else {
+
+                alert(
+                    errorData?.message ||
+                    (typeof errorData === 'string' ? errorData : null) ||
+                    "Failed to add Tablet"
+                );
+
+            }
+
+        } finally {
+
+            submittingDevice.value = false;
+
         }
+
     }
 }
 
