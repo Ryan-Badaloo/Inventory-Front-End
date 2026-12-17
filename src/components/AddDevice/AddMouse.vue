@@ -1,6 +1,10 @@
 <template>
 <AddTemplate templateName="Mouse">
-    <form @submit.prevent="addMouse()" class="space-y-4">
+    <component
+        :is="workbenchMode ? 'div' : 'form'"
+        @submit.prevent="addMouse()"
+        class="space-y-4"
+    >
  
         <div class="grid grid-cols-2 gap-x-6">
             <TextField id="mouse_brand" labelFor="mouse_brand" fieldName="Brand: " v-model="mouse_brand" :required="true"/>
@@ -69,6 +73,7 @@
         </div>
 
         <LocationOptions
+            v-if="!workbenchMode"
             prefix="mouse"
             v-model:parish="mouse_parish"
             v-model:location-type="mouse_location_type"
@@ -97,14 +102,14 @@
         </div> -->
 
 
-        <div class="flex justify-around">
+        <div v-if="!workbenchMode" class="flex justify-around">
             <AddItemButton buttonName="Add Item"/>
 
             <button @click="resetMouseForm()" type="button" class="content-center w-1/5 cursor-pointer py-2 px-4 bg-blue-500 hover:bg-blue-700 text-white font-semibold rounded-md shadow focus:outline-none focus:ring-2">
                 Refresh
             </button>
         </div>
-    </form> 
+    </component>
 </AddTemplate>
 </template>
 
@@ -128,6 +133,14 @@ import CommentField from '../Fields/CommentField.vue';
 import DeviceAttachments from './DeviceAttachments.vue';
 
 import { uploadDeviceFiles } from '@/utils/deviceFiles';
+
+const props = defineProps({
+    workbenchMode: {
+        type: Boolean,
+        default: false
+    }
+});
+
 
 const workbenches = ref([])
 const branches = ref([])
@@ -174,14 +187,32 @@ const fieldNames = [
 const mouseRefs = {};
 
 fieldNames.forEach(name => {
-    const key = `mouse_${name}`;
-    const saved = localStorage.getItem(`${key}_val`);
-    /* mouseRefs[key] = ref(saved || null); */
-    mouseRefs[key] = ref(saved === null || saved === "" || saved === "null" ? null : saved);
 
-    watch(mouseRefs[key], val => {
-        localStorage.setItem(`${key}_val`, val == null ? "" : String(val));
-    });
+    const key = `mouse_${name}`;
+
+    const saved = props.workbenchMode
+        ? null
+        : localStorage.getItem(`${key}_val`);
+
+    mouseRefs[key] = ref(
+        saved === null ||
+        saved === "" ||
+        saved === "null"
+            ? null
+            : saved
+    );
+
+    if (!props.workbenchMode) {
+
+        watch(mouseRefs[key], val => {
+            localStorage.setItem(
+                `${key}_val`,
+                val == null ? "" : String(val)
+            );
+        });
+
+    }
+
 });
 
 
@@ -232,24 +263,26 @@ function formatDate(value) {
     return isNaN(date) ? null : date.toISOString().split('T')[0];
 }
 
-
-async function addMouse() {
-    if (submittingDevice.value) return;
+function getMouseData() {
 
     const mouse = {
         category: "Mouse",
-        division_id: mouse_division.value,
+
         brand: mouse_brand.value,
         model: mouse_model.value,
         serial_number: mouse_serial_number.value,
         inventory_number: mouse_inventory_number.value,
+
         delivery_date: formatDate(mouse_delivery_date.value),
         deployment_date: formatDate(mouse_deployment_date.value),
         bos_date: formatDate(mouse_bos_date.value),
+
         supplier_name: mouse_supplier_name.value,
         device_cost: mouse_device_cost.value,
+
         status_id: mouse_status.value,
-        connection_type_id: mouse_connection_type.value, 
+        
+        connection_type_id: mouse_connection_type.value,
 
         parish_id: mouse_parish.value,
         ltype_id: mouse_location_type.value,
@@ -257,16 +290,30 @@ async function addMouse() {
         unit_id: mouse_unit.value,
         division_id: mouse_division.value,
         branch_id: mouse_branch.value,
+
         comment: mouse_comment.value,
-        workbench_id: mouse_workbench.value,
-    }
-    console.log("read values into mouse")
+        workbench_id: mouse_workbench.value
+    };
 
     for (const key in mouse) {
-        if (mouse[key] === undefined || mouse[key] === "") {
+
+        if (
+            mouse[key] === undefined ||
+            mouse[key] === ""
+        ) {
             mouse[key] = null;
         }
+
     }
+
+    return mouse;
+}
+
+
+async function addMouse() {
+    if (submittingDevice.value) return;
+
+    const mouse = getMouseData();
 
 
     if (mouse.delivery_date > mouse.deployment_date) {
@@ -354,5 +401,14 @@ async function addMouse() {
 
     }
 }
+
+
+defineExpose({
+    getDeviceData: getMouseData,
+
+    getFiles: () => [...selectedFiles.value],
+
+    resetForm: resetMouseForm
+});
 
 </script>>

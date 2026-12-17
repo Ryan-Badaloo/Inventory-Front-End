@@ -1,6 +1,10 @@
 <template>
 <AddTemplate templateName="Keyboard">
-    <form @submit.prevent="addKeyboard()" class="space-y-4">
+    <component
+        :is="workbenchMode ? 'div' : 'form'"
+        @submit.prevent="addKeyboard()"
+        class="space-y-4"
+    >
  
         <div class="grid grid-cols-2 gap-x-6">
             <TextField id="keyboard_brand" labelFor="keyboard_brand" fieldName="Brand: " v-model="keyboard_brand" :required="true"/>
@@ -69,6 +73,7 @@
         </div>
 
         <LocationOptions
+            v-if="!workbenchMode"
             prefix="keyboard"
             v-model:parish="keyboard_parish"
             v-model:location-type="keyboard_location_type"
@@ -96,14 +101,14 @@
             </div>
         </div> -->
 
-        <div class="flex justify-around">
+        <div v-if="!workbenchMode" class="flex justify-around">
             <AddItemButton buttonName="Add Item"/>
 
             <button @click="resetKeyboardForm()" type="button" class="content-center w-1/5 cursor-pointer py-2 px-4 bg-blue-500 hover:bg-blue-700 text-white font-semibold rounded-md shadow focus:outline-none focus:ring-2">
                 Refresh
             </button>
         </div>
-    </form> 
+    </component> 
 </AddTemplate>
 </template>
 
@@ -126,6 +131,13 @@ import CommentField from '../Fields/CommentField.vue';
 import DeviceAttachments from './DeviceAttachments.vue';
 
 import { uploadDeviceFiles } from '@/utils/deviceFiles';
+
+const props = defineProps({
+    workbenchMode: {
+        type: Boolean,
+        default: false
+    }
+});
 
 const workbenches = ref([])
 const branches = ref([])
@@ -172,14 +184,32 @@ const fieldNames = [
 const keyboardRefs = {};
 
 fieldNames.forEach(name => {
-    const key = `keyboard_${name}`;
-    const saved = localStorage.getItem(`${key}_val`);
-    /* keyboardRefs[key] = ref(saved || null); */
-    keyboardRefs[key] = ref(saved === null || saved === "" || saved === "null" ? null : saved);
 
-    watch(keyboardRefs[key], val => {
-        localStorage.setItem(`${key}_val`, val == null ? "" : String(val));
-    });
+    const key = `keyboard_${name}`;
+
+    const saved = props.workbenchMode
+        ? null
+        : localStorage.getItem(`${key}_val`);
+
+    keyboardRefs[key] = ref(
+        saved === null ||
+        saved === "" ||
+        saved === "null"
+            ? null
+            : saved
+    );
+
+    if (!props.workbenchMode) {
+
+        watch(keyboardRefs[key], val => {
+            localStorage.setItem(
+                `${key}_val`,
+                val == null ? "" : String(val)
+            );
+        });
+
+    }
+
 });
 
 
@@ -230,24 +260,25 @@ function formatDate(value) {
     return isNaN(date) ? null : date.toISOString().split('T')[0];
 }
 
-
-async function addKeyboard() {
-    if (submittingDevice.value) return;
+function getKeyboardData() {
 
     const keyboard = {
         category: "Keyboard",
-        division_id: keyboard_division.value,
+
         brand: keyboard_brand.value,
         model: keyboard_model.value,
         serial_number: keyboard_serial_number.value,
         inventory_number: keyboard_inventory_number.value,
+
         delivery_date: formatDate(keyboard_delivery_date.value),
         deployment_date: formatDate(keyboard_deployment_date.value),
         bos_date: formatDate(keyboard_bos_date.value),
+
         supplier_name: keyboard_supplier_name.value,
         device_cost: keyboard_device_cost.value,
+
         status_id: keyboard_status.value,
-        connection_type_id: keyboard_connection_type.value, 
+        connection_type_id: keyboard_connection_type.value,
 
         parish_id: keyboard_parish.value,
         ltype_id: keyboard_location_type.value,
@@ -255,16 +286,30 @@ async function addKeyboard() {
         unit_id: keyboard_unit.value,
         division_id: keyboard_division.value,
         branch_id: keyboard_branch.value,
+
         comment: keyboard_comment.value,
-        workbench_id: keyboard_workbench.value,
-    }
-    console.log("read values into keyboard")
+        workbench_id: keyboard_workbench.value
+    };
 
     for (const key in keyboard) {
-        if (keyboard[key] === undefined || keyboard[key] === "") {
+
+        if (
+            keyboard[key] === undefined ||
+            keyboard[key] === ""
+        ) {
             keyboard[key] = null;
         }
+
     }
+
+    return keyboard;
+}
+
+
+async function addKeyboard() {
+    if (submittingDevice.value) return;
+
+    const keyboard = getKeyboardData();
 
 
     if (keyboard.delivery_date > keyboard.deployment_date) {
@@ -352,5 +397,13 @@ async function addKeyboard() {
 
     }
 }
+
+defineExpose({
+    getDeviceData: getKeyboardData,
+
+    getFiles: () => [...selectedFiles.value],
+
+    resetForm: resetKeyboardForm
+});
 
 </script>

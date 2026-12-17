@@ -88,7 +88,7 @@
 </template>
 
 <script setup>
-import SectionTemplate from './SectionTemplate.vue';
+import SectionTemplate from '@/components/SectionTemplate.vue';
 import { ref, computed, onMounted, watch } from 'vue';
 import axios from 'axios';
 import {useBaseURLComposable} from '@/composable/useUrlcomposable'

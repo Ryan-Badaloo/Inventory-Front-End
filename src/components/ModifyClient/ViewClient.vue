@@ -66,7 +66,7 @@
                                         devices_other
                                         </button>
 
-                                        <button @click="openUpdateSection(item.serial_number, item.category)" class="material-icons !text-3xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
+                                        <button @click="UpdateClient(client.client_id)" class="material-icons !text-3xl text-gray-500 hover:text-blue-500 cursor-pointer"> 
                                         construction
                                         </button>
 
@@ -189,6 +189,18 @@ function viewClientDevices(client_id) {
 
     router.push({
         name: 'ViewClientDevices',
+        params: {
+            client_id: client_id
+        }
+    });
+}
+
+function UpdateClient(client_id) {
+    
+    console.log(client_id)
+
+    router.push({
+        name: 'UpdateClient',
         params: {
             client_id: client_id
         }

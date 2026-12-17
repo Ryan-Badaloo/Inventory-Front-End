@@ -1,6 +1,11 @@
 <template>
 <AddTemplate templateName="UPS">
-    <form @submit.prevent="addUPS()" class="space-y-4">
+    <component
+        :is="workbenchMode ? 'div' : 'form'"
+        @submit.prevent="addUPS()"
+        class="space-y-4"
+    >
+
         <div class="grid grid-cols-2 gap-x-6">
             <TextField id="ups_brand" labelFor="ups_brand" fieldName="Brand: " v-model="ups_brand" :required="true"/>
 
@@ -92,6 +97,7 @@
         </div>
 
         <LocationOptions
+            v-if="!workbenchMode"
             prefix="ups"
             v-model:parish="ups_parish"
             v-model:location-type="ups_location_type"
@@ -118,14 +124,14 @@
             </div>
         </div> -->
 
-        <div class="flex justify-around">
+        <div v-if="!workbenchMode" class="flex justify-around">
             <AddItemButton buttonName="Add Item"/>
 
             <button @click="resetUPSForm()" type="button" class="content-center w-1/5 cursor-pointer py-2 px-4 bg-blue-500 hover:bg-blue-700 text-white font-semibold rounded-md shadow focus:outline-none focus:ring-2">
                 Refresh
             </button>
         </div>
-    </form> 
+    </component>
 </AddTemplate>
 </template>
 
@@ -148,6 +154,13 @@ import CommentField from '../Fields/CommentField.vue';
 import DeviceAttachments from './DeviceAttachments.vue';
 
 import { uploadDeviceFiles } from '@/utils/deviceFiles';
+
+const props = defineProps({
+    workbenchMode: {
+        type: Boolean,
+        default: false
+    }
+});
 
 const workbenches = ref([])
 const branches = ref([])
@@ -192,15 +205,33 @@ const fieldNames = [
 const upsRefs = {};
 
 fieldNames.forEach(name => {
-    const key = `ups_${name}`;
-    const saved = localStorage.getItem(`${key}_val`);
-    /* upsRefs[key] = ref(saved || null); */
-    upsRefs[key] = ref(saved === null || saved === "" || saved === "null" ? null : saved);
 
-    watch(upsRefs[key], val => {
-        localStorage.setItem(`${key}_val`, val == null ? "" : String(val));
-    });
-}); 
+    const key = `ups_${name}`;
+
+    const saved = props.workbenchMode
+        ? null
+        : localStorage.getItem(`${key}_val`);
+
+    upsRefs[key] = ref(
+        saved === null ||
+        saved === "" ||
+        saved === "null"
+            ? null
+            : saved
+    );
+
+    if (!props.workbenchMode) {
+
+        watch(upsRefs[key], val => {
+            localStorage.setItem(
+                `${key}_val`,
+                val == null ? "" : String(val)
+            );
+        });
+
+    }
+
+});
 
 const {
     ups_brand,
@@ -249,24 +280,26 @@ function formatDate(value) {
     return isNaN(date) ? null : date.toISOString().split('T')[0];
 }
 
-async function addUPS() {
-    if (submittingDevice.value) return;
+function getUPSData() {
 
     const ups = {
         category: "UPS",
+
         brand: ups_brand.value,
         model: ups_model.value,
         serial_number: ups_serial_number.value,
         inventory_number: ups_inventory_number.value,
+
         delivery_date: formatDate(ups_delivery_date.value),
         deployment_date: formatDate(ups_deployment_date.value),
         bos_date: formatDate(ups_bos_date.value),
+
         supplier_name: ups_supplier_name.value,
-        device_cost: Number(ups_device_cost.value),
+        device_cost: ups_device_cost.value,
+
         status_id: ups_status.value,
 
         number_of_outlets: ups_number_outlets.value,
-        return_date: formatDate(ups_returned_date.value),
 
         parish_id: ups_parish.value,
         ltype_id: ups_location_type.value,
@@ -274,15 +307,29 @@ async function addUPS() {
         unit_id: ups_unit.value,
         division_id: ups_division.value,
         branch_id: ups_branch.value,
+
         comment: ups_comment.value,
-        workbench_id: ups_workbench.value,
-    }
+        workbench_id: ups_workbench.value
+    };
 
     for (const key in ups) {
-        if (ups[key] === undefined) {
+
+        if (
+            ups[key] === undefined ||
+            ups[key] === ""
+        ) {
             ups[key] = null;
         }
+
     }
+
+    return ups;
+}
+
+async function addUPS() {
+    if (submittingDevice.value) return;
+
+    const ups = getUPSData();
 
     if (ups.delivery_date > ups.deployment_date) {
         alert("Deployment Date must be earlier than Delivery Date")
@@ -373,5 +420,13 @@ async function addUPS() {
 
     }
 }
+
+defineExpose({
+    getDeviceData: getUPSData,
+
+    getFiles: () => [...selectedFiles.value],
+
+    resetForm: resetUPSForm
+});
 
 </script>

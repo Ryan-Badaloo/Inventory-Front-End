@@ -9,5 +9,5 @@
 
 <script setup>
 import SideBar from '@/components/SideBar.vue';
-import ViewClient from '@/components/ViewClientDevices.vue';
+import ViewClient from '@/components/ModifyClient/ViewClientDevices.vue';
 </script>

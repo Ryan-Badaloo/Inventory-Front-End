@@ -299,7 +299,7 @@ const fieldNames = [
   "operating_system", "cpu_type", "processor_speed",
   "processor_type", "computer_name", "microsoft_office_version",
   "antivirus", "parish", "location_type",
-  "location", "unit", "unit", "division", "branch", "comment", "workbench"
+  "location", "unit", "division", "branch", "comment", "workbench"
 ];
 
 

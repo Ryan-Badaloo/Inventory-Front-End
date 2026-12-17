@@ -1,6 +1,6 @@
 <template>
 <AddTemplate templateName="Desktop">
-    <form @submit.prevent="addDesktop()" class="space-y-4">
+    <form @submit.prevent="handleSubmit" class="space-y-4">
         <div class="grid grid-cols-2 gap-x-6">
             <TextField id="desktop_brand" labelFor="desktop_brand" fieldName="Brand: " v-model="desktop_brand" :required="true"/>
 
@@ -210,23 +210,172 @@
             :disabled="submittingDevice"
         />
 
-        <!-- <div class="mt-8 grid grid-cols-2 gap-x-6">
-            <div class="flex flex-row-reverse mb-6 group">
-                <select id="desktop_workbench" :class="[option_field_class]" class="bg-white" v-model.number="desktop_workbench">
-                    <option :value=null selected class="text-blue-100"></option>
-                    <option v-for="workbench in workbenches" :key="workbench.workbench_id" :value=workbench.workbench_id class="text-black">{{ workbench.workbench_name }}</option>
-                </select>
-                <TextLabel labelFor="desktop_workbench" fieldName="Workbench" />
+
+        <!-- WORKBENCH CONFIGURATION -->
+
+        <div class="mt-6 space-y-4 rounded-lg border border-slate-300 p-5">
+
+            <h2 class="text-lg font-semibold text-slate-800">
+                Workbench Configuration
+            </h2>
+
+
+            <!-- ENABLE WORKBENCH MODE -->
+
+            <label class="flex items-center gap-3 cursor-pointer">
+
+                <input
+                    type="checkbox"
+                    v-model="createWorkbench"
+                    :disabled="submittingDevice"
+                    class="size-5 accent-blue-600"
+                />
+
+                <span class="font-medium">
+                    Create as Workbench
+                </span>
+
+            </label>
+
+
+            <!-- PERIPHERAL SELECTION -->
+
+            <div v-if="createWorkbench" class="space-y-5">
+
+                <h3 class="font-semibold text-slate-600">
+                    Select Additional Devices
+                </h3>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+                    <label class="flex items-center gap-2 cursor-pointer">
+
+                        <input
+                            type="checkbox"
+                            v-model="includeMouse"
+                            :disabled="submittingDevice"
+                            class="size-5 accent-blue-600"
+                        />
+
+                        Mouse
+
+                    </label>
+
+
+                    <label class="flex items-center gap-2 cursor-pointer">
+
+                        <input
+                            type="checkbox"
+                            v-model="includeKeyboard"
+                            :disabled="submittingDevice"
+                            class="size-5 accent-blue-600"
+                        />
+
+                        Keyboard
+
+                    </label>
+
+
+                    <label class="flex items-center gap-2 cursor-pointer">
+
+                        <input
+                            type="checkbox"
+                            v-model="includeMonitor"
+                            :disabled="submittingDevice"
+                            class="size-5 accent-blue-600"
+                        />
+
+                        Monitor
+
+                    </label>
+
+
+                    <label class="flex items-center gap-2 cursor-pointer">
+
+                        <input
+                            type="checkbox"
+                            v-model="includeUPS"
+                            :disabled="submittingDevice"
+                            class="size-5 accent-blue-600"
+                        />
+
+                        UPS
+
+                    </label>
+
+                </div>
+
             </div>
-        </div> -->
+
+        </div>
+
+
+        <!-- OPTIONAL PERIPHERAL COMPONENTS -->
+
+        <div v-if="createWorkbench" class="space-y-6">
+
+            <AddMouse
+                v-if="includeMouse"
+                ref="mouseComponent"
+                :workbench-mode="true"
+            />
+
+            <AddKeyboard
+                v-if="includeKeyboard"
+                ref="keyboardComponent"
+                :workbench-mode="true"
+            />
+
+            <AddMonitor
+                v-if="includeMonitor"
+                ref="monitorComponent"
+                :workbench-mode="true"
+            />
+
+            <AddUPS
+                v-if="includeUPS"
+                ref="upsComponent"
+                :workbench-mode="true"
+            />
+
+        </div>
+
+
+        <!-- SUBMISSION BUTTONS -->
 
         <div class="flex justify-around">
-            <AddItemButton buttonName="Add Item"/>
 
-            <button @click="resetDesktopForm()" type="button" class="content-center w-1/5 cursor-pointer py-2 px-4 bg-blue-500 hover:bg-blue-700 text-white font-semibold rounded-md shadow focus:outline-none focus:ring-2">
+            <AddItemButton
+                :buttonName="
+                    submittingDevice
+                        ? 'Submitting...'
+                        : createWorkbench
+                            ? 'Add Workbench'
+                            : 'Add Desktop'
+                "
+                :disabled="submittingDevice"
+            />
+
+
+            <button
+                @click="
+                    createWorkbench
+                        ? resetWorkbenchForm()
+                        : resetDesktopForm()
+                "
+                type="button"
+                :disabled="submittingDevice"
+                class="content-center w-1/5 cursor-pointer py-2 px-4
+                    bg-blue-500 hover:bg-blue-700 text-white
+                    font-semibold rounded-md shadow
+                    disabled:opacity-50 disabled:cursor-not-allowed"
+            >
                 Refresh
             </button>
+
         </div>
+
+        
     </form> 
 </AddTemplate>
 </template>
@@ -248,9 +397,32 @@ import AddTemplate from '../SectionTemplate.vue';
 import LocationOptions from './LocationOptions.vue';
 import CommentField from '../Fields/CommentField.vue';
 
+import AddMouse from './AddMouse.vue';
+import AddKeyboard from './AddKeyboard.vue';
+import AddMonitor from './AddMonitor.vue';
+import AddUPS from './AddUPS.vue';
+
 import DeviceAttachments from './DeviceAttachments.vue';
 
 import { uploadDeviceFiles } from '@/utils/deviceFiles';
+
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+// WORKBENCH CONSTANTS
+const createWorkbench = ref(false);
+
+const includeMouse = ref(false);
+const includeKeyboard = ref(false);
+const includeMonitor = ref(false);
+const includeUPS = ref(false);
+
+const mouseComponent = ref(null);
+const keyboardComponent = ref(null);
+const monitorComponent = ref(null);
+const upsComponent = ref(null);
+
 
 const processor_types = ref([])
 const microsoft_office_versions = ref([])
@@ -368,9 +540,10 @@ const {
 
 
 
-function resetDesktopForm() {
+function resetDesktopForm(force = false) {
 
-    if (submittingDevice.value) return;
+    if (submittingDevice.value && !force) return;
+
 
     Object.keys(desktopRefs).forEach(key => {
 
@@ -380,7 +553,46 @@ function resetDesktopForm() {
 
     });
 
+
     selectedFiles.value = [];
+
+}
+
+function resetWorkbenchForm(force = false) {
+
+    if (submittingDevice.value && !force) return;
+
+
+    // Reset desktop information
+
+    resetDesktopForm(force);
+
+
+    // Reset peripheral information
+
+    mouseComponent.value?.resetForm();
+
+    keyboardComponent.value?.resetForm();
+
+    monitorComponent.value?.resetForm();
+
+    upsComponent.value?.resetForm();
+
+
+    // Reset peripheral selections
+
+    includeMouse.value = false;
+
+    includeKeyboard.value = false;
+
+    includeMonitor.value = false;
+
+    includeUPS.value = false;
+
+
+    // Disable workbench mode
+
+    createWorkbench.value = false;
 
 }
 
@@ -390,62 +602,87 @@ function formatDate(value) {
     return isNaN(date) ? null : date.toISOString().split('T')[0];
 }
 
-async function addDesktop() {
-    console.log("Started the function")
-    if (submittingDevice.value) return;
+function getDesktopData() {
 
     const desktop = {
         category: "Desktop",
+
         brand: desktop_brand.value,
         model: desktop_model.value,
         serial_number: desktop_serial_number.value,
         inventory_number: desktop_inventory_number.value,
+
         delivery_date: formatDate(desktop_delivery_date.value),
         deployment_date: formatDate(desktop_deployment_date.value),
         bos_date: formatDate(desktop_bos_date.value),
+
         supplier_name: desktop_supplier_name.value,
         device_cost: desktop_device_cost.value,
+
         status_id: desktop_status.value,
+
         hard_disk_capacity_id: desktop_hard_disk_capacity.value,
         memory_capacity_id: desktop_memory_capacity.value,
-        warranty_start_date: formatDate(desktop_warranty_start_date.value),
-        warranty_end_date: formatDate(desktop_warranty_end_date.value),
-        return_date: formatDate(desktop_returned_date.value),
+        warranty_start_date: desktop_warranty_start_date.value,
+        warranty_end_date: desktop_warranty_end_date.value,
         mac_address: desktop_mac_address.value,
-        manufactured_date: formatDate(desktop_manufactured_date.value),
+        manufactured_date: desktop_manufactured_date.value,
         memory_type: desktop_memory_type.value,
         operating_system_id: desktop_operating_system.value,
         cpu_type_id: desktop_cpu_type.value,
-        processor_speed: desktop_processor_speed.value,
+        processor_speed:desktop_processor_speed.value,
         processor_type_id: desktop_processor_type.value,
-        computer_name: desktop_computer_name.value,
+        computer_name:desktop_computer_name.value,
         microsoft_office_version_id: desktop_microsoft_office_version.value,
-        antivirus: desktop_antivirus.value,
+        antivirus:desktop_antivirus.value,
         form_factor_id: desktop_form_factor.value,
-        
+
         parish_id: desktop_parish.value,
         ltype_id: desktop_location_type.value,
         location_id: desktop_location.value,
         unit_id: desktop_unit.value,
         division_id: desktop_division.value,
         branch_id: desktop_branch.value,
+
         comment: desktop_comment.value,
-        workbench_id: desktop_workbench.value,
-    }
-    console.log("read values into desktop")
-    console.log(desktop.parish_id)
-    console.log(desktop.location_type_id)
-    console.log(desktop.location_id)
-    console.log(desktop.division_id)
-    console.log(desktop.branch_id)
-    
+        workbench_id: desktop_workbench.value
+    };
 
     for (const key in desktop) {
-        if (desktop[key] === undefined || desktop[key] === "") {
+
+        if (
+            desktop[key] === undefined ||
+            desktop[key] === ""
+        ) {
             desktop[key] = null;
         }
+
     }
 
+    return desktop;
+}
+
+async function handleSubmit() {
+
+    if (submittingDevice.value) return;
+
+    if (createWorkbench.value) {
+
+        await addWorkbench();
+
+    } else {
+
+        await addDesktop();
+
+    }
+
+}
+
+async function addDesktop() {
+    console.log("Started the function")
+    if (submittingDevice.value) return;
+
+    const desktop = getDesktopData();
     
 
     if (desktop.delivery_date > desktop.deployment_date) {
@@ -538,6 +775,410 @@ async function addDesktop() {
 
     }
     
+}
+
+function getWorkbenchDevices() {
+
+    // Retrieve desktop information
+
+    const desktop = getDesktopData();
+
+
+    // Location information shared by all devices
+
+    const sharedLocation = {
+
+        parish_id: desktop.parish_id,
+
+        ltype_id: desktop.ltype_id,
+
+        location_id: desktop.location_id,
+
+        unit_id: desktop.unit_id,
+
+        division_id: desktop.division_id,
+
+        branch_id: desktop.branch_id
+
+    };
+
+
+    // The desktop is always included
+
+    const devices = [
+
+        {
+            data: desktop,
+
+            files: [...selectedFiles.value]
+        }
+
+    ];
+
+
+    // Optional peripheral components
+
+    const peripherals = [
+
+        {
+            included: includeMouse.value,
+            component: mouseComponent.value
+        },
+
+        {
+            included: includeKeyboard.value,
+            component: keyboardComponent.value
+        },
+
+        {
+            included: includeMonitor.value,
+            component: monitorComponent.value
+        },
+
+        {
+            included: includeUPS.value,
+            component: upsComponent.value
+        }
+
+    ];
+
+
+    // Retrieve information from selected peripherals
+
+    for (const peripheral of peripherals) {
+
+        if (!peripheral.included) continue;
+
+        if (!peripheral.component) {
+
+            throw new Error(
+                "A selected device form is unavailable."
+            );
+
+        }
+
+        const deviceData =
+            peripheral.component.getDeviceData();
+
+        devices.push({
+
+            data: {
+
+                ...deviceData,
+
+                ...sharedLocation
+
+            },
+
+            files: peripheral.component.getFiles()
+
+        });
+
+    }
+
+
+    // The backend generates the workbench ID and audit information
+
+    for (const device of devices) {
+
+        delete device.data.workbench_id;
+
+        delete device.data.added_by;
+
+    }
+
+
+    return devices;
+}
+
+function validateWorkbenchDevices(devices) {
+
+    const serialNumbers = new Set();
+
+    for (const device of devices) {
+
+        const data = device.data;
+
+        const category = data.category;
+
+
+        // Validate required identification fields
+
+        if (
+            !data.brand?.trim() ||
+            !data.model?.trim() ||
+            !data.serial_number?.trim()
+        ) {
+
+            throw new Error(
+                `Please complete the required ${category} information.`
+            );
+
+        }
+
+
+        // Validate status
+
+        if (
+            data.status_id === null ||
+            data.status_id === undefined ||
+            data.status_id === ""
+        ) {
+
+            throw new Error(
+                `Please select a status for the ${category}.`
+            );
+
+        }
+
+
+        // Validate delivery and deployment dates
+
+        if (
+            data.delivery_date &&
+            data.deployment_date &&
+            data.delivery_date > data.deployment_date
+        ) {
+
+            throw new Error(
+                `${category}: Deployment date cannot be before delivery date.`
+            );
+
+        }
+
+
+        // Validate warranty dates
+
+        if (
+            data.warranty_start_date &&
+            data.warranty_end_date &&
+            data.warranty_start_date > data.warranty_end_date
+        ) {
+
+            throw new Error(
+                `${category}: Warranty end date cannot be before warranty start date.`
+            );
+
+        }
+
+
+        // Prevent duplicate serial numbers within the workbench
+
+        const serialNumber = data.serial_number.trim();
+
+        if (serialNumbers.has(serialNumber)) {
+
+            throw new Error(
+                `Duplicate serial number: ${serialNumber}`
+            );
+
+        }
+
+        data.serial_number = serialNumber;
+
+        serialNumbers.add(serialNumber);
+
+    }
+
+}
+
+async function addWorkbench() {
+
+    if (submittingDevice.value) return;
+
+    submittingDevice.value = true;
+
+    let workbenchCreated = false;
+
+    try {
+
+        // STEP 1: Retrieve all selected devices
+
+        const devices = getWorkbenchDevices();
+
+
+        // STEP 2: Validate all devices
+
+        validateWorkbenchDevices(devices);
+
+
+        // STEP 3: Retrieve authentication token
+
+        const token = localStorage.getItem('token');
+
+
+        // STEP 4: Construct the request payload
+
+        const payload = {
+
+            devices: devices.map(device => device.data)
+
+        };
+
+        console.log("Workbench Payload:", payload);
+
+
+        // STEP 5: Submit the workbench
+
+        const response = await axios.post(
+
+            `${useBaseURLComposable()}add-workbench-with-devices/`,
+
+            payload,
+
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+
+        );
+
+
+        workbenchCreated = true;
+
+        const workbench_id = response.data.workbench_id;
+
+        const createdDevices = response.data.devices;
+
+
+        console.log("Workbench ID:", workbench_id);
+
+        console.log("Created Devices:", createdDevices);
+
+
+        // STEP 6: Upload attachments
+
+        const failedUploads = [];
+
+        for (const device of devices) {
+
+            if (device.files.length === 0) continue;
+
+
+            const createdDevice = createdDevices.find(item =>
+
+                item.category === device.data.category
+
+            );
+
+
+            try {
+
+                if (!createdDevice) {
+
+                    throw new Error(
+                        "Could not identify the created device."
+                    );
+
+                }
+
+
+                await uploadDeviceFiles(
+
+                    createdDevice.devices_id,
+
+                    device.files
+
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    `Attachment upload failed for ${device.data.category}:`,
+                    error
+                );
+
+                failedUploads.push(device.data.category);
+
+            }
+
+        }
+
+
+        // STEP 7: Display the result
+
+        if (failedUploads.length > 0) {
+
+            alert(
+                `Workbench #${workbench_id} was created successfully, ` +
+                `but attachments failed for: ${failedUploads.join(", ")}. ` +
+                `Do not create the workbench again.`
+            );
+
+        } else {
+
+            alert(
+                `Workbench #${workbench_id} created successfully.`
+            );
+
+        }
+
+
+        // STEP 8: Reset the form
+
+        resetWorkbenchForm(true);
+
+
+    } catch (error) {
+
+        console.error(
+            "Error creating workbench:",
+            error.response?.data || error.message
+        );
+
+
+        if (workbenchCreated) {
+
+            alert(
+                "The workbench was created, but a subsequent " +
+                "operation failed. Do not create it again."
+            );
+
+            return;
+
+        }
+
+
+        if (error.response?.status === 401) {
+
+            alert("Please Log In Again");
+
+            router.push({
+                name: 'UserLogin'
+            });
+
+            return;
+
+        }
+
+
+        const detail = error.response?.data?.detail;
+
+        alert(
+
+            detail?.message ||
+
+            (
+                typeof detail === "string"
+                    ? detail
+                    : null
+            ) ||
+
+            error.message ||
+
+            "Failed to create workbench."
+
+        );
+
+
+    } finally {
+
+        submittingDevice.value = false;
+
+    }
+
 }
 
 </script>

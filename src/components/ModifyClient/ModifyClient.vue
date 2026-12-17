@@ -4,7 +4,6 @@
             <SelectItemButton @click="selectViewClient()" buttonText="View Clients" icon="person" :isActive="deviceActive==='view_client'"/>
             <SelectItemButton @click="selectAddClient()" buttonText="Add Client" icon="person_add" :isActive="deviceActive==='add_client'"/>
             <SelectItemButton @click="selectRemoveClient()" buttonText="Remove Client" icon="person_remove" :isActive="deviceActive==='remove_client'"/>
-            <SelectItemButton @click="selectUpdateClient()" buttonText="Update Client" icon="manage_accounts" :isActive="deviceActive === 'update_client'"/>
         </div>
     </SectionTemplate>
 </template>
@@ -29,11 +28,6 @@ function selectRemoveClient() {
 
 function selectViewClient() {
     deviceActive.value = 'view_client';
-    emit('deviceSelected', deviceActive.value);
-}
-
-function selectUpdateClient() {
-    deviceActive.value = 'update_client';
     emit('deviceSelected', deviceActive.value);
 }
 </script>

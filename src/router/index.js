@@ -18,6 +18,7 @@ import Settings from '@/views/SettingsPage.vue'
 import Report from '@/views/ReportPage.vue'
 import ViewItem from '@/views/ViewItemPage.vue'
 import ViewClientDevices from '@/views/ViewClientDevicesPage.vue'
+import UpdateClient from '@/views/UpdateClientPage.vue'
 import ViewClientInformation from '@/views/ViewClientInformationPage.vue'
 import UpdateItem from '@/views/UpdateItemPage.vue'
 import { tryOnBeforeUnmount } from '@vueuse/core'
@@ -41,7 +42,7 @@ const router = createRouter({
       path: '/add-item',
       name: 'AddItem',
       component: AddItem,
-      // meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
 
     {
@@ -54,31 +55,31 @@ const router = createRouter({
       path: '/assign-item-page',
       name: 'AssignItem',
       component: AssignItem,
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/unassign-item-page',
       name: 'UnassignItem',
       component: UnassignItem,
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/assign-workbench-page',
       name: 'AssignWorkbench',
       component: AssignWorkbench,
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/unassign-workbench-page',
       name: 'UnassignWorkbench',
       component: UnassignWorkbench,
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/modify-workbenches',
       name: 'ModifyWorkbench',
       component: ModifyWorkbench,
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/view-workbench/:workbench_id',
@@ -87,7 +88,7 @@ const router = createRouter({
       props: route => ({
         workbench_id: route.params.workbench_id,
       }),
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/modify-users',
@@ -99,7 +100,7 @@ const router = createRouter({
       path: '/modify-clients',
       name: 'ModifyClient',
       component: ModifyClient,
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/view-client/:client_id',
@@ -108,7 +109,16 @@ const router = createRouter({
       props: route => ({
         client_id: route.params.client_id,
       }),
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
+    },
+    {
+      path: '/update-client/:client_id',
+      name: 'UpdateClient',
+      component: UpdateClient,
+      props: route => ({
+        client_id: route.params.client_id,
+      }),
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/view-client-information/:id',
@@ -117,7 +127,7 @@ const router = createRouter({
       props: route => ({
         email: route.params.id,
       }),
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/change-password',
@@ -130,7 +140,7 @@ const router = createRouter({
       name: 'UpdateRequest',
       component: UpdateRequest,
       props: true,
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
     {
       path: '/settings',
@@ -164,7 +174,7 @@ const router = createRouter({
         serial_number: route.params.serial_number,
         category: route.query.category
       }),
-      meta: { requiresAuth: true } // Protected
+      meta: { requiresAuth: true, requiresTechnician: true } // Protected
     },
   ],
 })

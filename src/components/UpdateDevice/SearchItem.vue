@@ -616,6 +616,7 @@ import { onClickOutside } from '@vueuse/core'
 import axios from 'axios';
 import SectionTemplate from '../SectionTemplate.vue';
 import { useBaseURLComposable } from '../../composable/useUrlcomposable.js';
+import { useAuthorization } from '@/composable/useAuthorization.js';
 import { useRouter } from 'vue-router';
 
 import AddItemButton from '@/components/AddItemButton.vue';
@@ -623,7 +624,13 @@ import TextField from '@/components/Fields/TextField.vue';
 import TextLabel from '@/components/Fields/TextLabel.vue';
 import CommentField from '@/components/Fields/CommentField.vue';
 
+
 const router = useRouter();
+const {
+    requireAdmin,
+    requireSupervisor,
+    requireTechnician
+} = useAuthorization();
 
 const items = ref([]); // Store the search results (list of items)
 const currentPage = ref(1)
@@ -766,6 +773,11 @@ function openDeviceDetails(serial_number, category, workbench_id) {
 
 //THIS IS THE COMMENT SECTION///////////////////////////////////////////////////////////////////////////////
 async function openCommentModal(devices_id, serial_number) {
+    // Authorization check
+    if (!requireTechnician()) {
+        return;
+    }
+
     console.log(devices_id)
     showCommentModal.value = true
 
@@ -899,6 +911,11 @@ function closeConfirmDeleteModal() {
 }
 
 async function openDeleteModal(serial_number, brand, category, model, inventory_number) {
+    // Authorization check
+    if (!requireTechnician()) {
+        return;
+    }
+
     showDeleteModal.value = true;
 
     deleteSerial.value = serial_number;
@@ -910,6 +927,10 @@ async function openDeleteModal(serial_number, brand, category, model, inventory_
 }
 
 function openConfirmDeleteModal(item) {
+    // Authorization check
+    if (!requireTechnician()) {
+        return;
+    }
 
     confirmDeleteSerial.value = item.serial_number;
     confirmDeleteBrand.value = item.brand;
@@ -1028,6 +1049,11 @@ async function closeVerifyModal() {
 }
 
 async function openVerifyModal(serial_number) {
+    // Authorization check
+    if (!requireTechnician()) {
+        return;
+    }
+    
     showVerifyModal.value = true;
     verifySerial.value = serial_number
 }

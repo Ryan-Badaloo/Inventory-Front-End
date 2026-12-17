@@ -1,6 +1,11 @@
 <template>
 <AddTemplate templateName="Monitor">
-    <form @submit.prevent="addMonitor()" class="space-y-4">
+    <component
+        :is="workbenchMode ? 'div' : 'form'"
+        @submit.prevent="addMonitor()"
+        class="space-y-4"
+    >
+
         <div class="grid grid-cols-2 gap-x-6">
             <TextField id="monitor_brand" labelFor="monitor_brand" fieldName="Brand: " v-model="monitor_brand" :required="true"/>
 
@@ -147,6 +152,7 @@
 
 
         <LocationOptions
+            v-if="!workbenchMode"
             prefix="monitor"
             v-model:parish="monitor_parish"
             v-model:location-type="monitor_location_type"
@@ -173,14 +179,14 @@
             </div>
         </div> -->
 
-        <div class="flex justify-around">
+        <div v-if="!workbenchMode" class="flex justify-around">
             <AddItemButton buttonName="Add Item"/>
 
             <button @click="resetMonitorForm()" type="button" class="content-center w-1/5 cursor-pointer py-2 px-4 bg-blue-500 hover:bg-blue-700 text-white font-semibold rounded-md shadow focus:outline-none focus:ring-2">
                 Refresh
             </button>
         </div>
-    </form> 
+    </component>
 </AddTemplate>
 </template>
 
@@ -203,6 +209,13 @@ import CommentField from '../Fields/CommentField.vue';
 import DeviceAttachments from './DeviceAttachments.vue';
 
 import { uploadDeviceFiles } from '@/utils/deviceFiles';
+
+const props = defineProps({
+    workbenchMode: {
+        type: Boolean,
+        default: false
+    }
+});
 
 const workbenches = ref([])
 const branches = ref([])
@@ -251,15 +264,33 @@ const fieldNames = [
 const monitorRefs = {};
 
 fieldNames.forEach(name => {
-    const key = `monitor_${name}`;
-    const saved = localStorage.getItem(`${key}_val`);
-    /* monitorRefs[key] = ref(saved || null); */
-    monitorRefs[key] = ref(saved === null || saved === "" || saved === "null" ? null : saved);
 
-    watch(monitorRefs[key], val => {
-        localStorage.setItem(`${key}_val`, val == null ? "" : String(val));
-    });
-}); 
+    const key = `monitor_${name}`;
+
+    const saved = props.workbenchMode
+        ? null
+        : localStorage.getItem(`${key}_val`);
+
+    monitorRefs[key] = ref(
+        saved === null ||
+        saved === "" ||
+        saved === "null"
+            ? null
+            : saved
+    );
+
+    if (!props.workbenchMode) {
+
+        watch(monitorRefs[key], val => {
+            localStorage.setItem(
+                `${key}_val`,
+                val == null ? "" : String(val)
+            );
+        });
+
+    }
+
+});
 
 const {
     monitor_brand,
@@ -314,26 +345,28 @@ function formatDate(value) {
     return isNaN(date) ? null : date.toISOString().split('T')[0];
 }
 
-async function addMonitor() {
-    if (submittingDevice.value) return;
+function getMonitorData() {
+
     const monitor = {
         category: "Monitor",
+
         brand: monitor_brand.value,
         model: monitor_model.value,
         serial_number: monitor_serial_number.value,
         inventory_number: monitor_inventory_number.value,
+
         delivery_date: formatDate(monitor_delivery_date.value),
         deployment_date: formatDate(monitor_deployment_date.value),
         bos_date: formatDate(monitor_bos_date.value),
+
         supplier_name: monitor_supplier_name.value,
-        device_cost: Number(monitor_device_cost.value),
+        device_cost: monitor_device_cost.value,
+
         status_id: monitor_status.value,
 
-        warranty_start_date: formatDate(monitor_warranty_start_date.value),
-        warranty_end_date: formatDate(monitor_warranty_end_date.value),
-        return_date: formatDate(monitor_returned_date.value),
-        
-        manufactured_date: formatDate(monitor_manufactured_date.value),
+        warranty_start_date: monitor_warranty_start_date.value,
+        warranty_end_date: monitor_warranty_end_date.value,
+        manufactured_date: monitor_manufactured_date.value,
         monitor_size: monitor_size.value,
         monitor_type_id: monitor_type.value,
 
@@ -343,15 +376,30 @@ async function addMonitor() {
         unit_id: monitor_unit.value,
         division_id: monitor_division.value,
         branch_id: monitor_branch.value,
+
         comment: monitor_comment.value,
-        workbench_id: monitor_workbench.value,
-    }
+        workbench_id: monitor_workbench.value
+    };
 
     for (const key in monitor) {
-        if (monitor[key] === undefined) {
+
+        if (
+            monitor[key] === undefined ||
+            monitor[key] === ""
+        ) {
             monitor[key] = null;
         }
+
     }
+
+    return monitor;
+}
+
+async function addMonitor() {
+    if (submittingDevice.value) return;
+
+    const monitor = getMonitorData();
+
 
     if (monitor.delivery_date > monitor.deployment_date) {
         alert("Delivery Date must be earlier than Deployment Date")
@@ -444,5 +492,13 @@ async function addMonitor() {
 
     }
 }
+
+defineExpose({
+    getDeviceData: getMonitorData,
+
+    getFiles: () => [...selectedFiles.value],
+
+    resetForm: resetMonitorForm
+});
 
 </script>

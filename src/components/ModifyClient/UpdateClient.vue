@@ -5,14 +5,17 @@
 
             <div class="grid grid-cols-2 gap-x-6">
 
-                <TextField
-                    id="existing_client_email"
-                    labelFor="existing_client_email"
-                    fieldName="Existing Email:"
-                    v-model="existingEmail"
-                />
+                <h2 class="text-xl font-semibold text-slate-500">
+                    {{ clientData?.email }}
+                </h2>
 
             </div>
+
+            <br>
+
+            <hr>
+
+            <br>
 
             <div class="grid grid-cols-2 gap-x-6">
 
@@ -84,7 +87,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import axios from 'axios';
 
 import SectionTemplate from '@/components/SectionTemplate.vue';
@@ -93,37 +96,106 @@ import LocationOptions from '@/components/AddDevice/LocationOptions.vue';
 
 import { useBaseURLComposable } from '@/composable/useUrlcomposable';
 
+import { useRoute, useRouter } from 'vue-router';
+
+const route = useRoute();
+const router = useRouter();
 
 // Existing client information
 const existingEmail = ref(null);
 
 const updatingClient = ref(false);
 
-
-// Updated client information
-const firstname = ref(null);
-const lastname = ref(null);
-const email = ref(null);
-const phone_number = ref(null);
-const position = ref(null);
+const clientData = ref(null);
 
 
-// Location information
-const parish = ref(null);
-const location_type = ref(null);
-const location = ref(null);
-const unit = ref(null);
-const division = ref(null);
-const branch = ref(null);
+const refs = {
+    firstname: ref(null),
+    lastname: ref(null),
+    email: ref(null),
+    phone_number: ref(null),
+    position: ref(null),
 
+    parish_id: ref(null),
+    ltype_id: ref(null),
+    location_id: ref(null),
+    unit_id: ref(null),
+    division_id: ref(null),
+    branch_id: ref(null)
+};
+
+const {
+    firstname,
+    lastname,
+    email,
+    phone_number,
+    position,
+
+    parish_id: parish,
+    ltype_id: location_type,
+    location_id: location,
+    unit_id: unit,
+    division_id: division,
+    branch_id: branch
+} = refs;
+
+async function getClientDetails() {
+    const client_id = route.params.client_id
+
+    console.log("Client ID in function: ", client_id)
+
+    if (!client_id) {
+        alert("Error Finding Client");
+        return;
+    }
+
+    clientData.value = null;
+
+    try {
+        const token = localStorage.getItem('token');
+        const response = await axios.get(`${useBaseURLComposable()}get-client/`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            params: {
+                id: client_id,
+            }
+        });
+
+        clientData.value = response.data
+
+        for (const item in clientData.value) {
+            if (clientData.value[item] == undefined || clientData.value[item] == null) {
+                clientData.value[item] = "";
+            }
+        }
+
+        console.log("Client Data: ", clientData.value)
+
+        // Populate fields with matching names
+        for (const key in refs) {
+            if (Object.prototype.hasOwnProperty.call(clientData.value, key)) {
+                console.log("Client Data Key: ", clientData[key])
+                refs[key].value = clientData.value[key];
+                console.log(key, ": ", refs[key].value)
+            }
+        }
+
+        
+    } catch (error) {
+        if (error.response?.status === 401) {
+            router.push({name: 'UserLogin' });
+            alert("Please Log In Again")
+        }
+        console.error('Error creating item:', error.response?.data || error.message);
+        alert("Failed to find item. Check console.");
+    }
+
+}
 
 // Update the client's information
 async function updateClient() {
-
-    if (!existingEmail.value?.trim()) {
-        alert("Please enter the client's existing email address.");
-        return;
-    }
+    const client_id = route.params.client_id
 
     const client = {
         firstname: firstname.value,
@@ -172,34 +244,6 @@ async function updateClient() {
         const token = localStorage.getItem('token');
 
 
-        // Retrieve the existing client's ID
-        const clientResponse = await axios.get(
-            `${useBaseURLComposable()}get-client-by-email/`,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                },
-                params: {
-                    email: existingEmail.value.trim()
-                }
-            }
-        );
-
-
-        const existingClient = clientResponse.data;
-
-
-        // Clear the previous unit if the location changes
-        // and no new unit has been selected
-        if (
-            client.location_id !== undefined &&
-            Number(client.location_id) !== Number(existingClient.location_id) &&
-            client.unit_id === undefined
-        ) {
-            client.unit_id = null;
-        }
-
-
         // Submit the updated client information
         const response = await axios.put(
             `${useBaseURLComposable()}update-client/`,
@@ -209,7 +253,7 @@ async function updateClient() {
                     Authorization: `Bearer ${token}`
                 },
                 params: {
-                    client_id: existingClient.client_id
+                    client_id: client_id
                 }
             }
         );
@@ -217,9 +261,6 @@ async function updateClient() {
 
         alert(response.data.message);
 
-
-        // Clear the form after a successful update
-        clearFields();
 
     } catch (error) {
 
@@ -244,24 +285,16 @@ async function updateClient() {
 }
 
 
-// Clear fields after a successful update
-function clearFields() {
-
-    existingEmail.value = null;
-
-    firstname.value = null;
-    lastname.value = null;
-    email.value = null;
-    phone_number.value = null;
-    position.value = null;
-
-    parish.value = null;
-    location_type.value = null;
-    location.value = null;
-    unit.value = null;
-    division.value = null;
-    branch.value = null;
-
-}
+watch(
+    () => [
+        route.params.client_id,
+    ],
+    () => {
+        console.log("Client ID: ", route.params.client_id)
+        getClientDetails();
+        
+    },
+    { immediate: true }
+);
 
 </script>
